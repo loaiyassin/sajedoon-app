@@ -4,9 +4,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp">
 
+    <!-- Header Row: App Name | City | Hijri Date -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -26,12 +29,12 @@
             android:id="@+id/tvWidgetCity"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginHorizontal="8dp"
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/tvWidgetHijri"
@@ -41,10 +44,11 @@
             android:textSize="11sp" />
     </LinearLayout>
 
+    <!-- Next Prayer Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -75,10 +79,19 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Subtle Gold Divider -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="6dp"
+        android:background="#33D4AF37"
+        android:contentDescription="@null" />
+
+    <!-- 5 Daily Prayers Compact Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal">
 
         <TextView
@@ -87,6 +100,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:textColor="@color/text_secondary"
             android:textSize="10sp" />
 
@@ -96,6 +110,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:textColor="@color/text_secondary"
             android:textSize="10sp" />
 
@@ -105,6 +120,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:textColor="@color/text_secondary"
             android:textSize="10sp" />
 
@@ -114,6 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:textColor="@color/text_secondary"
             android:textSize="10sp" />
 
@@ -123,6 +140,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:textColor="@color/text_secondary"
             android:textSize="10sp" />
     </LinearLayout>

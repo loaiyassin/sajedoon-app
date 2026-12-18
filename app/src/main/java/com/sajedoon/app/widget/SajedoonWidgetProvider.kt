@@ -6,6 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
 import android.widget.RemoteViews
 import com.sajedoon.app.MainActivity
 import com.sajedoon.app.R
@@ -25,6 +27,16 @@ class SajedoonWidgetProvider : AppWidgetProvider() {
         for (widgetId in appWidgetIds) {
             updateSingleWidget(context, appWidgetManager, widgetId)
         }
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle
+    ) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+        updateSingleWidget(context, appWidgetManager, appWidgetId)
     }
 
     companion object {
@@ -71,11 +83,14 @@ class SajedoonWidgetProvider : AppWidgetProvider() {
             val now = System.currentTimeMillis()
             var nextName = labelFajr
             var nextHours = times.fajr
+            var nextIdx = 0
             var found = false
-            for ((name, hrs) in items) {
+            for (i in items.indices) {
+                val (name, hrs) = items[i]
                 if (PrayerTimeCalculator.hoursToEpochMillis(today, hrs, prefs.timezoneId) > now) {
                     nextName = name
                     nextHours = hrs
+                    nextIdx = i
                     found = true
                     break
                 }
@@ -87,6 +102,7 @@ class SajedoonWidgetProvider : AppWidgetProvider() {
                 )
                 nextName = labelFajr
                 nextHours = tomTimes.fajr
+                nextIdx = 0
             }
 
             val views = RemoteViews(context.packageName, R.layout.widget_sajedoon)
@@ -106,26 +122,23 @@ class SajedoonWidgetProvider : AppWidgetProvider() {
                 PrayerTimeCalculator.formatTime(nextHours, isAr)
             )
 
-            views.setTextViewText(
+            val viewIds = intArrayOf(
                 R.id.tvWidgetFajr,
-                "$labelFajr\n${PrayerTimeCalculator.formatTime(times.fajr, isAr)}"
-            )
-            views.setTextViewText(
                 R.id.tvWidgetDhuhr,
-                "$labelDhuhr\n${PrayerTimeCalculator.formatTime(times.dhuhr, isAr)}"
-            )
-            views.setTextViewText(
                 R.id.tvWidgetAsr,
-                "$labelAsr\n${PrayerTimeCalculator.formatTime(times.asr, isAr)}"
-            )
-            views.setTextViewText(
                 R.id.tvWidgetMaghrib,
-                "$labelMaghrib\n${PrayerTimeCalculator.formatTime(times.maghrib, isAr)}"
+                R.id.tvWidgetIsha
             )
-            views.setTextViewText(
-                R.id.tvWidgetIsha,
-                "$labelIsha\n${PrayerTimeCalculator.formatTime(times.isha, isAr)}"
-            )
+            val normalColor = Color.parseColor("#D8E8E6")
+            val activeColor = Color.parseColor("#F0D78C")
+
+            items.forEachIndexed { idx, (name, hrs) ->
+                views.setTextViewText(
+                    viewIds[idx],
+                    "$name\n${PrayerTimeCalculator.formatTime(hrs, isAr)}"
+                )
+                views.setTextColor(viewIds[idx], if (idx == nextIdx) activeColor else normalColor)
+            }
 
             val launchIntent = Intent(context, MainActivity::class.java)
             val pi = PendingIntent.getActivity(
