@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_deep">#0A2628</color>
+    <color name="emerald_dark">#0F3D3E</color>
+    <color name="emerald_mid">#155254</color>
+    <color name="gold_accent">#D4AF37</color>
+    <color name="gold_soft">#F0D78C</color>
+    <color name="gold_border">#55D4AF37</color>
+    <color name="glass_card">#C8091E20</color>
+    <color name="glass_card_strong">#E0091E20</color>
+    <color name="glass_nav">#EC07181A</color>
+    <color name="glass_active_row">#55D4AF37</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#D4E4E2</color>
+    <color name="text_muted">#9CB8B5</color>
+    <color name="qibla_aligned">#38D39F</color>
+    <color name="surface_paper">#FAF6EE</color>
+    <color name="surface_night">#121516</color>
+    <color name="transparent">#00000000</color>
+</resources>

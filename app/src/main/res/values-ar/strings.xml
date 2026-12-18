@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ساجدون</string>
+    <string name="app_tagline">رفيقك الإسلامي — مجاني بالكامل وخالٍ من الإعلانات</string>
+
+    <!-- Bottom Navigation -->
+    <string name="tab_prayers">المواقيت</string>
+    <string name="tab_quran">رتل القران الكريم</string>
+    <string name="tab_quran_short">رتل القران</string>
+    <string name="tab_qibla">القبلة</string>
+    <string name="tab_adhkar">الأذكار</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <!-- Prayer Times -->
+    <string name="next_prayer">الصلاة القادمة</string>
+    <string name="time_remaining">الوقت المتبقي</string>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="change_city">تغيير المدينة</string>
+    <string name="detect_gps">تحديد تلقائي (GPS)</string>
+    <string name="gps_updating">جاري تحديد موقعك…</string>
+    <string name="gps_updated">تم تحديث الموقع عبر GPS</string>
+    <string name="gps_failed">تعذر تحديد الموقع تلقائياً. يرجى اختيار المدينة يدوياً.</string>
+    <string name="gps_permission_needed">مطلوب إذن الموقع لتحديد مدينتك تلقائياً.</string>
+    <string name="select_city_title">اختر المدينة</string>
+    <string name="search_city_hint">ابحث عن مدينة…</string>
+    <string name="notifications_on">تنبيهات الصلاة مفعّلة</string>
+    <string name="notifications_off">تنبيهات الصلاة متوقفة</string>
+    <string name="prayer_notif_channel">تنبيهات مواقيت الصلاة</string>
+    <string name="prayer_notif_title">حان الآن موعد صلاة %1$s</string>
+    <string name="prayer_notif_body">حيّ على الصلاة — تطبيق ساجدون</string>
+
+    <!-- Quran Tab -->
+    <string name="quran_title">رتل القران الكريم</string>
+    <string name="quran_preparing">جاري تجهيز صفحات المصحف الشريف…</string>
+    <string name="quran_page_format">صفحة %1$d من %2$d</string>
+    <string name="quran_surah_index">فهرس السور</string>
+    <string name="quran_go_to_page">الانتقال لصفحة</string>
+    <string name="quran_bookmark">حفظ علامة</string>
+    <string name="quran_bookmark_saved">تم حفظ العلامة عند صفحة %1$d</string>
+    <string name="quran_go_bookmark">العودة للعلامة (%1$d)</string>
+    <string name="quran_night_mode">الوضع الليلي</string>
+    <string name="quran_search_surah">ابحث عن سورة…</string>
+    <string name="quran_enter_page">أدخل رقم الصفحة (1 - %1$d)</string>
+    <string name="quran_go">انتقال</string>
+    <string name="quran_cancel">إلغاء</string>
+    <string name="quran_error">تعذر فتح ملف المصحف</string>
+    <string name="quran_zoom_hint">اسحب لتقليب الصفحات • استخدم إصبعين أو النقر المزدوج للتكبير</string>
+
+    <!-- Qibla Tab -->
+    <string name="qibla_title">اتجاه القبلة</string>
+    <string name="qibla_angle_format">زاوية القبلة: %1$.1f° من الشمال</string>
+    <string name="qibla_distance_format">المسافة إلى الكعبة المشرفة: %1$d كم</string>
+    <string name="qibla_aligned">أنت متجه نحو القبلة ✓</string>
+    <string name="qibla_turn_hint">ضع الهاتف بشكل أفقي وأدره حتى يشير السهم الذهبي للأعلى</string>
+    <string name="qibla_no_sensor">مستشعر البوصلة غير متوفر في هذا الجهاز. يمكنك الاسترشاد بزاوية القبلة أعلاه.</string>
+
+    <!-- Adhkar & Tasbih -->
+    <string name="adhkar_title">الأذكار والتسبيح</string>
+    <string name="adhkar_morning">الصباح</string>
+    <string name="adhkar_evening">المساء</string>
+    <string name="adhkar_after_prayer">بعد الصلاة</string>
+    <string name="adhkar_tasbih">المسبحة</string>
+    <string name="tasbih_tap">اضغط للتسبيح</string>
+    <string name="tasbih_reset">تصفير</string>
+    <string name="tasbih_total">الإجمالي: %1$d</string>
+    <string name="tasbih_target">الهدف: %1$d</string>
+    <string name="adhkar_done">تم بحمد الله ✓</string>
+
+    <!-- Settings & About -->
+    <string name="settings_title">الإعدادات وعن التطبيق</string>
+    <string name="section_language">لغة التطبيق</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="section_backgrounds">خلفيات التطبيق</string>
+    <string name="backgrounds_subtitle">اختر خلفية للتطبيق من الصور المرفقة (اضغط للمعاينة الكاملة بدون أي كتابة)</string>
+    <string name="preview_clean_bg">معاينة الصورة كاملة</string>
+    <string name="section_prayer_settings">إعدادات حساب الصلاة</string>
+    <string name="calc_method_label">طريقة الحساب</string>
+    <string name="asr_method_label">المذهب الفقهي لصلاة العصر</string>
+    <string name="asr_standard">الجمهور (الشافعي / المالكي / الحنبلي)</string>
+    <string name="asr_hanafi">الحنفي</string>
+    <string name="prayer_alerts_label">تفعيل تنبيهات مواقيت الصلاة</string>
+
+    <!-- About & Developer Dedication -->
+    <string name="about_title">عن تطبيق ساجدون</string>
+    <string name="about_free_badge">مجاني بالكامل • بدون إعلانات • يعمل دون إنترنت</string>
+    <string name="developer_label">المطور</string>
+    <string name="developer_name">لؤي محمد الامين يس</string>
+    <string name="parents_dua_ar">اللهم ارحم والدينا كما ربونا صغاراً</string>
+    <string name="parents_dua_en">O Allah, have mercy on our parents as they raised us when we were small</string>
+    <string name="app_version">الإصدار 1.0.0</string>
+</resources>

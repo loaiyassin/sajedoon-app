@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Sajedoon" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/gold_accent</item>
+        <item name="colorOnPrimary">@color/emerald_deep</item>
+        <item name="colorSecondary">@color/emerald_mid</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="android:colorBackground">@color/emerald_deep</item>
+        <item name="colorSurface">@color/emerald_dark</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/glass_nav</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <style name="Theme.Sajedoon.Fullscreen" parent="Theme.Sajedoon">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

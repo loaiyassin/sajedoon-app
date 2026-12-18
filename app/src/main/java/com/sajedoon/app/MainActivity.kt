@@ -1,0 +1,149 @@
+package com.sajedoon.app
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
+import androidx.core.view.WindowCompat
+import androidx.fragment.app.Fragment
+import com.sajedoon.app.data.PrefsManager
+import com.sajedoon.app.databinding.ActivityMainBinding
+import com.sajedoon.app.notifications.PrayerAlarmScheduler
+import com.sajedoon.app.ui.adhkar.AdhkarFragment
+import com.sajedoon.app.ui.prayers.PrayersFragment
+import com.sajedoon.app.ui.qibla.QiblaFragment
+import com.sajedoon.app.ui.quran.QuranFragment
+import com.sajedoon.app.ui.settings.SettingsFragment
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var prefs: PrefsManager
+    private var activeTabId: Int = R.id.nav_prayers
+
+    private val notifPermLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            PrayerAlarmScheduler.scheduleTodayAndTomorrow(this)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        prefs = PrefsManager(this)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        refreshBackground()
+
+        activeTabId = savedInstanceState?.getInt(KEY_ACTIVE_TAB, R.id.nav_prayers) ?: R.id.nav_prayers
+
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            switchToTab(item.itemId)
+            true
+        }
+
+        if (savedInstanceState == null) {
+            binding.bottomNavigation.selectedItemId = activeTabId
+            switchToTab(activeTabId)
+        } else {
+            binding.bottomNavigation.selectedItemId = activeTabId
+            updateBackgroundVisibility(activeTabId)
+        }
+
+        requestNotificationsIfNeeded()
+        PrayerAlarmScheduler.scheduleTodayAndTomorrow(this)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_ACTIVE_TAB, activeTabId)
+    }
+
+    fun refreshBackground() {
+        binding.ivAppBackground.setImageResource(prefs.currentBackgroundDrawable())
+    }
+
+    fun switchLanguage(lang: String) {
+        if (prefs.language == lang) return
+        prefs.language = lang
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
+    }
+
+    private fun switchToTab(itemId: Int) {
+        activeTabId = itemId
+        val tag = tagForTab(itemId)
+        val fm = supportFragmentManager
+        val tx = fm.beginTransaction()
+
+        val allTags = listOf(TAG_PRAYERS, TAG_QURAN, TAG_QIBLA, TAG_ADHKAR, TAG_SETTINGS)
+        for (t in allTags) {
+            val f = fm.findFragmentByTag(t)
+            if (f != null && t != tag) {
+                tx.hide(f)
+            }
+        }
+
+        var target = fm.findFragmentByTag(tag)
+        if (target == null) {
+            target = createFragment(itemId)
+            tx.add(R.id.fragmentContainer, target, tag)
+        } else {
+            tx.show(target)
+        }
+        tx.commit()
+
+        updateBackgroundVisibility(itemId)
+    }
+
+    private fun updateBackgroundVisibility(itemId: Int) {
+        val isQuran = (itemId == R.id.nav_quran)
+        binding.ivAppBackground.visibility = if (isQuran) View.GONE else View.VISIBLE
+        binding.scrimOverlay.visibility = if (isQuran) View.GONE else View.VISIBLE
+    }
+
+    private fun tagForTab(itemId: Int): String = when (itemId) {
+        R.id.nav_quran -> TAG_QURAN
+        R.id.nav_qibla -> TAG_QIBLA
+        R.id.nav_adhkar -> TAG_ADHKAR
+        R.id.nav_settings -> TAG_SETTINGS
+        else -> TAG_PRAYERS
+    }
+
+    private fun createFragment(itemId: Int): Fragment = when (itemId) {
+        R.id.nav_quran -> QuranFragment()
+        R.id.nav_qibla -> QiblaFragment()
+        R.id.nav_adhkar -> AdhkarFragment()
+        R.id.nav_settings -> SettingsFragment()
+        else -> PrayersFragment()
+    }
+
+    private fun requestNotificationsIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && prefs.notificationsEnabled) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
+    companion object {
+        private const val KEY_ACTIVE_TAB = "active_tab"
+        private const val TAG_PRAYERS = "tab_prayers"
+        private const val TAG_QURAN = "tab_quran"
+        private const val TAG_QIBLA = "tab_qibla"
+        private const val TAG_ADHKAR = "tab_adhkar"
+        private const val TAG_SETTINGS = "tab_settings"
+    }
+}

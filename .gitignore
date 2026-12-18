@@ -1,0 +1,23 @@
+# Build & Gradle
+.gradle/
+build/
+app/build/
+captures/
+.navigation/
+output.json
+
+# Local machine config
+local.properties
+
+# Keystores & signing secrets (never commit release keys)
+*.jks
+*.keystore
+
+# Large Quran PDF asset (>100 MB GitHub limit — distributed via GitHub Releases v1.0.0)
+app/src/main/assets/big-quran.pdf
+
+# IDE files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

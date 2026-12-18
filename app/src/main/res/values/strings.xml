@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sajedoon</string>
+    <string name="app_tagline">100% Free &amp; Ad-Free Islamic Companion</string>
+
+    <!-- Bottom Navigation -->
+    <string name="tab_prayers">Prayers</string>
+    <string name="tab_quran">Recite the Holy Quran</string>
+    <string name="tab_quran_short">Holy Quran</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="tab_adhkar">Adhkar</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Prayer Times -->
+    <string name="next_prayer">Next Prayer</string>
+    <string name="time_remaining">Time Remaining</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="change_city">Change City</string>
+    <string name="detect_gps">Use GPS</string>
+    <string name="gps_updating">Detecting your location…</string>
+    <string name="gps_updated">Location updated via GPS</string>
+    <string name="gps_failed">Could not get GPS location. Please choose a city.</string>
+    <string name="gps_permission_needed">Location permission is needed to detect your city automatically.</string>
+    <string name="select_city_title">Select City</string>
+    <string name="search_city_hint">Search city…</string>
+    <string name="notifications_on">Prayer Reminders On</string>
+    <string name="notifications_off">Prayer Reminders Off</string>
+    <string name="prayer_notif_channel">Prayer Time Reminders</string>
+    <string name="prayer_notif_title">Time for %1$s Prayer</string>
+    <string name="prayer_notif_body">Hayya ala as-Salah — Sajedoon</string>
+
+    <!-- Quran Tab -->
+    <string name="quran_title">Recite the Holy Quran</string>
+    <string name="quran_preparing">Preparing the Holy Quran pages…</string>
+    <string name="quran_page_format">Page %1$d of %2$d</string>
+    <string name="quran_surah_index">Surahs</string>
+    <string name="quran_go_to_page">Go to Page</string>
+    <string name="quran_bookmark">Bookmark</string>
+    <string name="quran_bookmark_saved">Bookmarked page %1$d</string>
+    <string name="quran_go_bookmark">Go to Bookmark (%1$d)</string>
+    <string name="quran_night_mode">Night Mode</string>
+    <string name="quran_search_surah">Search Surah…</string>
+    <string name="quran_enter_page">Enter page number (1 - %1$d)</string>
+    <string name="quran_go">Go</string>
+    <string name="quran_cancel">Cancel</string>
+    <string name="quran_error">Could not open Quran PDF</string>
+    <string name="quran_zoom_hint">Swipe right/left to turn pages • Pinch or double-tap to zoom</string>
+
+    <!-- Qibla Tab -->
+    <string name="qibla_title">Qibla Direction</string>
+    <string name="qibla_angle_format">Qibla Bearing: %1$.1f° from North</string>
+    <string name="qibla_distance_format">Distance to Kaaba: %1$d km</string>
+    <string name="qibla_aligned">You are facing the Qibla ✓</string>
+    <string name="qibla_turn_hint">Hold your phone flat and rotate until the golden arrow points up</string>
+    <string name="qibla_no_sensor">Compass sensor not available on this device. Use the Qibla bearing angle shown above.</string>
+
+    <!-- Adhkar & Tasbih -->
+    <string name="adhkar_title">Adhkar &amp; Tasbih</string>
+    <string name="adhkar_morning">Morning</string>
+    <string name="adhkar_evening">Evening</string>
+    <string name="adhkar_after_prayer">After Prayer</string>
+    <string name="adhkar_tasbih">Tasbih</string>
+    <string name="tasbih_tap">Tap to Count</string>
+    <string name="tasbih_reset">Reset</string>
+    <string name="tasbih_total">Total: %1$d</string>
+    <string name="tasbih_target">Target: %1$d</string>
+    <string name="adhkar_done">Completed ✓</string>
+
+    <!-- Settings & About -->
+    <string name="settings_title">Settings &amp; About</string>
+    <string name="section_language">Language</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="section_backgrounds">App Backgrounds</string>
+    <string name="backgrounds_subtitle">Choose a clean mosque background (tap preview for full image with zero text)</string>
+    <string name="preview_clean_bg">Full Clean Preview</string>
+    <string name="section_prayer_settings">Prayer Calculation</string>
+    <string name="calc_method_label">Calculation Method</string>
+    <string name="asr_method_label">Asr Juristic Method</string>
+    <string name="asr_standard">Standard (Shafi\'i / Maliki / Hanbali)</string>
+    <string name="asr_hanafi">Hanafi</string>
+    <string name="prayer_alerts_label">Prayer Time Notifications</string>
+
+    <!-- About & Developer Dedication -->
+    <string name="about_title">About Sajedoon</string>
+    <string name="about_free_badge">100% Free • No Ads • Offline Ready</string>
+    <string name="developer_label">Developer</string>
+    <string name="developer_name">Loai Mohammed Al-Amin Yassin</string>
+    <string name="parents_dua_ar">اللهم ارحم والدينا كما ربونا صغاراً</string>
+    <string name="parents_dua_en">O Allah, have mercy on our parents as they raised us when we were small</string>
+    <string name="app_version">Version 1.0.0</string>
+</resources>
