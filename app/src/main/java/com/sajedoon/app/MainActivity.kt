@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -56,7 +57,7 @@ class MainActivity : AppCompatActivity() {
             switchToTab(activeTabId)
         } else {
             binding.bottomNavigation.selectedItemId = activeTabId
-            updateBackgroundVisibility(activeTabId)
+            updateScreenBehavior(activeTabId)
         }
 
         requestNotificationsIfNeeded()
@@ -75,6 +76,7 @@ class MainActivity : AppCompatActivity() {
     fun switchLanguage(lang: String) {
         if (prefs.language == lang) return
         prefs.language = lang
+        PrayerAlarmScheduler.scheduleTodayAndTomorrow(this)
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
     }
 
@@ -101,13 +103,23 @@ class MainActivity : AppCompatActivity() {
         }
         tx.commit()
 
-        updateBackgroundVisibility(itemId)
+        updateScreenBehavior(itemId)
     }
 
-    private fun updateBackgroundVisibility(itemId: Int) {
-        val isQuran = (itemId == R.id.nav_quran)
-        binding.ivAppBackground.visibility = if (isQuran) View.GONE else View.VISIBLE
-        binding.scrimOverlay.visibility = if (isQuran) View.GONE else View.VISIBLE
+    private fun updateScreenBehavior(itemId: Int) {
+        // Show clean mosque wallpapers on Home (Prayers) and Qibla;
+        // Use solid opaque calm reading surfaces on Quran, Adhkar, and Settings.
+        val showWallpaper = (itemId == R.id.nav_prayers || itemId == R.id.nav_qibla)
+        binding.ivAppBackground.visibility = if (showWallpaper) View.VISIBLE else View.GONE
+        binding.scrimOverlay.visibility = if (showWallpaper) View.VISIBLE else View.GONE
+
+        // Keep screen awake during Quran recitation and Adhkar reading
+        val keepAwake = (itemId == R.id.nav_quran || itemId == R.id.nav_adhkar)
+        if (keepAwake) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
     }
 
     private fun tagForTab(itemId: Int): String = when (itemId) {

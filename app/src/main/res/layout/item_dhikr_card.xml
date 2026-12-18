@@ -3,33 +3,35 @@
     android:id="@+id/dhikrCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
-    android:background="@drawable/glass_card_bg"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/solid_card_bg"
     android:clickable="true"
     android:focusable="true"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="18dp">
 
     <TextView
         android:id="@+id/tvDhikrArabic"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lineSpacingMultiplier="1.35"
+        android:fontFamily="@font/sajedoon_display"
+        android:lineSpacingMultiplier="1.45"
         android:textColor="@color/text_primary"
-        android:textSize="18sp" />
+        android:textSize="20sp" />
 
     <TextView
         android:id="@+id/tvDhikrEnglish"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:lineSpacingMultiplier="1.25"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 

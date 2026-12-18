@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -18,6 +19,7 @@ import com.sajedoon.app.R
 import com.sajedoon.app.data.CalculationMethod
 import com.sajedoon.app.data.PrefsManager
 import com.sajedoon.app.databinding.FragmentSettingsBinding
+import com.sajedoon.app.notifications.AdhanPlayerService
 import com.sajedoon.app.notifications.PrayerAlarmScheduler
 import com.sajedoon.app.ui.BackgroundPreviewActivity
 
@@ -97,6 +99,75 @@ class SettingsFragment : Fragment() {
     private fun setupPrayerSettings() {
         updatePrayerSettingLabels()
 
+        binding.switchNotifications.isChecked = prefs.notificationsEnabled
+        binding.switchNotifications.setOnCheckedChangeListener { _, isChecked ->
+            prefs.notificationsEnabled = isChecked
+            PrayerAlarmScheduler.scheduleTodayAndTomorrow(requireContext())
+        }
+
+        binding.btnAdhanMode.setOnClickListener {
+            val options = arrayOf(
+                getString(R.string.adhan_mode_takbir),
+                getString(R.string.adhan_mode_full),
+                getString(R.string.adhan_mode_tone),
+                getString(R.string.adhan_mode_off)
+            )
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.adhan_mode_label)
+                .setSingleChoiceItems(options, prefs.adhanMode) { dialog, which ->
+                    prefs.adhanMode = which
+                    updatePrayerSettingLabels()
+                    PrayerAlarmScheduler.scheduleTodayAndTomorrow(requireContext())
+                    dialog.dismiss()
+                }
+                .setNegativeButton(R.string.quran_cancel, null)
+                .show()
+        }
+
+        binding.btnTestAdhan.setOnClickListener {
+            val mode = prefs.adhanMode
+            if (mode == PrefsManager.ADHAN_TAKBIR || mode == PrefsManager.ADHAN_FULL) {
+                AdhanPlayerService.startPlayback(
+                    requireContext(),
+                    mode,
+                    getString(R.string.app_name),
+                    isTest = true
+                )
+            } else {
+                AdhanPlayerService.startPlayback(
+                    requireContext(),
+                    PrefsManager.ADHAN_TAKBIR,
+                    getString(R.string.app_name),
+                    isTest = true
+                )
+                Toast.makeText(requireContext(), R.string.adhan_mode_takbir, Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        binding.btnStopAdhan.setOnClickListener {
+            AdhanPlayerService.stopPlayback(requireContext())
+        }
+
+        binding.btnPreReminder.setOnClickListener {
+            val values = intArrayOf(0, 10, 15)
+            val labels = arrayOf(
+                getString(R.string.pre_reminder_off),
+                getString(R.string.pre_reminder_10),
+                getString(R.string.pre_reminder_15)
+            )
+            val checked = values.indexOf(prefs.preReminderMinutes).coerceAtLeast(0)
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.pre_reminder_label)
+                .setSingleChoiceItems(labels, checked) { dialog, which ->
+                    prefs.preReminderMinutes = values[which]
+                    updatePrayerSettingLabels()
+                    PrayerAlarmScheduler.scheduleTodayAndTomorrow(requireContext())
+                    dialog.dismiss()
+                }
+                .setNegativeButton(R.string.quran_cancel, null)
+                .show()
+        }
+
         binding.btnCalcMethod.setOnClickListener {
             val isAr = prefs.language == "ar"
             val names = CalculationMethod.entries.map { if (isAr) it.nameAr else it.nameEn }.toTypedArray()
@@ -104,6 +175,7 @@ class SettingsFragment : Fragment() {
                 .setTitle(R.string.calc_method_label)
                 .setSingleChoiceItems(names, prefs.calcMethodIndex) { dialog, which ->
                     prefs.calcMethodIndex = which
+                    prefs.hasManuallySetCalcMethod = true
                     updatePrayerSettingLabels()
                     PrayerAlarmScheduler.scheduleTodayAndTomorrow(requireContext())
                     dialog.dismiss()
@@ -117,16 +189,25 @@ class SettingsFragment : Fragment() {
             updatePrayerSettingLabels()
             PrayerAlarmScheduler.scheduleTodayAndTomorrow(requireContext())
         }
-
-        binding.switchNotifications.isChecked = prefs.notificationsEnabled
-        binding.switchNotifications.setOnCheckedChangeListener { _, isChecked ->
-            prefs.notificationsEnabled = isChecked
-            PrayerAlarmScheduler.scheduleTodayAndTomorrow(requireContext())
-        }
     }
 
     private fun updatePrayerSettingLabels() {
         val isAr = prefs.language == "ar"
+        val adhanLabel = when (prefs.adhanMode) {
+            PrefsManager.ADHAN_TAKBIR -> getString(R.string.adhan_mode_takbir)
+            PrefsManager.ADHAN_FULL -> getString(R.string.adhan_mode_full)
+            PrefsManager.ADHAN_TONE -> getString(R.string.adhan_mode_tone)
+            else -> getString(R.string.adhan_mode_off)
+        }
+        binding.btnAdhanMode.text = "${getString(R.string.adhan_mode_label)}: $adhanLabel"
+
+        val preLabel = when (prefs.preReminderMinutes) {
+            10 -> getString(R.string.pre_reminder_10)
+            15 -> getString(R.string.pre_reminder_15)
+            else -> getString(R.string.pre_reminder_off)
+        }
+        binding.btnPreReminder.text = "${getString(R.string.pre_reminder_label)}: $preLabel"
+
         val method = CalculationMethod.entries[prefs.calcMethodIndex]
         val methodName = if (isAr) method.nameAr else method.nameEn
         binding.btnCalcMethod.text = "${getString(R.string.calc_method_label)}: $methodName"

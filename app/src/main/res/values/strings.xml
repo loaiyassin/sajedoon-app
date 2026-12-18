@@ -34,6 +34,22 @@
     <string name="prayer_notif_title">Time for %1$s Prayer</string>
     <string name="prayer_notif_body">Hayya ala as-Salah — Sajedoon</string>
 
+    <!-- Adhan Audio & Pre-Prayer Reminder -->
+    <string name="adhan_mode_label">Adhan Alert Sound</string>
+    <string name="adhan_mode_takbir">Takbir Only (Short — Recommended)</string>
+    <string name="adhan_mode_full">Full Adhan (Makkah)</string>
+    <string name="adhan_mode_tone">System Notification Tone</string>
+    <string name="adhan_mode_off">Silent / Off</string>
+    <string name="adhan_test_btn">Test Sound</string>
+    <string name="adhan_stop_btn">Stop Sound</string>
+    <string name="adhan_playing_body">Playing Makkah Adhan — tap Stop to silence</string>
+    <string name="pre_reminder_label">Pre-Prayer Reminder</string>
+    <string name="pre_reminder_off">Off</string>
+    <string name="pre_reminder_10">10 minutes before</string>
+    <string name="pre_reminder_15">15 minutes before</string>
+    <string name="pre_reminder_notif_title">%1$d minutes until %2$s Prayer</string>
+    <string name="pre_reminder_notif_body">Prepare for prayer &amp; wudu — Sajedoon</string>
+
     <!-- Quran Tab -->
     <string name="quran_title">Recite the Holy Quran</string>
     <string name="quran_preparing">Preparing the Holy Quran pages…</string>
@@ -56,7 +72,7 @@
     <string name="qibla_angle_format">Qibla Bearing: %1$.1f° from North</string>
     <string name="qibla_distance_format">Distance to Kaaba: %1$d km</string>
     <string name="qibla_aligned">You are facing the Qibla ✓</string>
-    <string name="qibla_turn_hint">Hold your phone flat and rotate until the golden arrow points up</string>
+    <string name="qibla_turn_hint">Hold your phone flat and rotate until the Kaaba icon aligns at the top</string>
     <string name="qibla_no_sensor">Compass sensor not available on this device. Use the Qibla bearing angle shown above.</string>
 
     <!-- Adhkar & Tasbih -->
@@ -65,6 +81,7 @@
     <string name="adhkar_evening">Evening</string>
     <string name="adhkar_after_prayer">After Prayer</string>
     <string name="adhkar_tasbih">Tasbih</string>
+    <string name="adhkar_reset_all">Reset All</string>
     <string name="tasbih_tap">Tap to Count</string>
     <string name="tasbih_reset">Reset</string>
     <string name="tasbih_total">Total: %1$d</string>
@@ -79,12 +96,12 @@
     <string name="section_backgrounds">App Backgrounds</string>
     <string name="backgrounds_subtitle">Choose a clean mosque background (tap preview for full image with zero text)</string>
     <string name="preview_clean_bg">Full Clean Preview</string>
-    <string name="section_prayer_settings">Prayer Calculation</string>
+    <string name="section_prayer_settings">Prayer &amp; Adhan Settings</string>
     <string name="calc_method_label">Calculation Method</string>
     <string name="asr_method_label">Asr Juristic Method</string>
     <string name="asr_standard">Standard (Shafi\'i / Maliki / Hanbali)</string>
     <string name="asr_hanafi">Hanafi</string>
-    <string name="prayer_alerts_label">Prayer Time Notifications</string>
+    <string name="prayer_alerts_label">Enable Prayer Time Alerts</string>
 
     <!-- About & Developer Dedication -->
     <string name="about_title">About Sajedoon</string>
@@ -93,5 +110,8 @@
     <string name="developer_name">Loai Mohammed Al-Amin Yassin</string>
     <string name="parents_dua_ar">اللهم ارحم والدينا كما ربونا صغاراً</string>
     <string name="parents_dua_en">O Allah, have mercy on our parents as they raised us when we were small</string>
-    <string name="app_version">Version 1.0.0</string>
+    <string name="muslims_deceased_dua_ar">اللهم ارحم موتانا وموتى المسلمين</string>
+    <string name="muslims_deceased_dua_en">O Allah, have mercy on our deceased and all deceased Muslims</string>
+    <string name="app_version">Version 1.1.0</string>
+    <string name="widget_description">Sajedoon Prayer Times &amp; Next Prayer</string>
 </resources>

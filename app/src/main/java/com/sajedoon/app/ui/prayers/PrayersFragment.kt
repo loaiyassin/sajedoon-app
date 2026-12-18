@@ -57,6 +57,8 @@ class PrayersFragment : Fragment() {
     private var nextPrayerName: String = ""
     private var activeRowIndex: Int = -1
     private val rowViews = mutableListOf<View>()
+    private var pendingSilentGps = false
+    private var didSilentRefreshThisSession = false
 
     private val tickRunnable = object : Runnable {
         override fun run() {
@@ -72,8 +74,8 @@ class PrayersFragment : Fragment() {
         val granted = result[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
             result[Manifest.permission.ACCESS_COARSE_LOCATION] == true
         if (granted) {
-            fetchGpsLocation()
-        } else if (isAdded) {
+            fetchGpsLocation(silent = pendingSilentGps)
+        } else if (isAdded && !pendingSilentGps) {
             Toast.makeText(requireContext(), R.string.gps_permission_needed, Toast.LENGTH_LONG).show()
         }
     }
@@ -102,9 +104,18 @@ class PrayersFragment : Fragment() {
             "${getString(R.string.developer_label)}: ${getString(R.string.developer_name)}"
 
         binding.btnChangeCity.setOnClickListener { showCityPickerDialog() }
-        binding.btnDetectGps.setOnClickListener { requestGpsLocation() }
+        binding.btnDetectGps.setOnClickListener { requestGpsLocation(silent = false) }
 
         refreshPrayerTimes()
+
+        // Automatically detect user location on first launch, or silently refresh if GPS mode is active
+        if (!prefs.hasAttemptedAutoGps) {
+            prefs.hasAttemptedAutoGps = true
+            requestGpsLocation(silent = false)
+        } else if (prefs.cityId == "gps" && !didSilentRefreshThisSession && hasLocationPermission()) {
+            didSilentRefreshThisSession = true
+            fetchGpsLocation(silent = true)
+        }
     }
 
     override fun onResume() {
@@ -145,6 +156,16 @@ class PrayersFragment : Fragment() {
     }
 
     private fun isArabicUi(): Boolean = prefs.language == "ar"
+
+    private fun hasLocationPermission(): Boolean {
+        val ctx = context ?: return false
+        return ContextCompat.checkSelfPermission(
+            ctx, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(
+                ctx, Manifest.permission.ACCESS_COARSE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+    }
 
     fun refreshPrayerTimes() {
         if (_binding == null || !isAdded) return
@@ -315,17 +336,10 @@ class PrayersFragment : Fragment() {
         dialog.show()
     }
 
-    private fun requestGpsLocation() {
-        val ctx = requireContext()
-        val hasFine = ContextCompat.checkSelfPermission(
-            ctx, Manifest.permission.ACCESS_FINE_LOCATION
-        ) == PackageManager.PERMISSION_GRANTED
-        val hasCoarse = ContextCompat.checkSelfPermission(
-            ctx, Manifest.permission.ACCESS_COARSE_LOCATION
-        ) == PackageManager.PERMISSION_GRANTED
-
-        if (hasFine || hasCoarse) {
-            fetchGpsLocation()
+    private fun requestGpsLocation(silent: Boolean) {
+        pendingSilentGps = silent
+        if (hasLocationPermission()) {
+            fetchGpsLocation(silent)
         } else {
             locationPermLauncher.launch(
                 arrayOf(
@@ -337,12 +351,14 @@ class PrayersFragment : Fragment() {
     }
 
     @SuppressLint("MissingPermission")
-    private fun fetchGpsLocation() {
-        val ctx = requireContext()
-        Toast.makeText(ctx, R.string.gps_updating, Toast.LENGTH_SHORT).show()
+    private fun fetchGpsLocation(silent: Boolean) {
+        val ctx = context ?: return
+        if (!silent) {
+            Toast.makeText(ctx, R.string.gps_updating, Toast.LENGTH_SHORT).show()
+        }
         val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
         if (lm == null) {
-            Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+            if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             return
         }
 
@@ -363,7 +379,7 @@ class PrayersFragment : Fragment() {
         }
 
         if (best != null) {
-            applyGpsLocation(best)
+            applyGpsLocation(best, silent)
             return
         }
 
@@ -374,7 +390,7 @@ class PrayersFragment : Fragment() {
         }
 
         if (activeProvider == null) {
-            Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+            if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             return
         }
 
@@ -387,36 +403,36 @@ class PrayersFragment : Fragment() {
                 ) { loc ->
                     if (!isAdded) return@getCurrentLocation
                     if (loc != null) {
-                        applyGpsLocation(loc)
-                    } else {
+                        applyGpsLocation(loc, silent)
+                    } else if (!silent) {
                         Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
                     }
                 }
             } catch (_: Exception) {
-                Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+                if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             }
         } else {
             try {
                 @Suppress("DEPRECATION")
                 lm.requestSingleUpdate(activeProvider, object : LocationListener {
                     override fun onLocationChanged(location: Location) {
-                        if (isAdded) applyGpsLocation(location)
+                        if (isAdded) applyGpsLocation(location, silent)
                     }
                 }, Looper.getMainLooper())
             } catch (_: Exception) {
-                Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+                if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             }
         }
     }
 
-    private fun applyGpsLocation(location: Location) {
+    private fun applyGpsLocation(location: Location, silent: Boolean) {
         val ctx = context ?: return
         val lat = location.latitude
         val lon = location.longitude
         val tzId = TimeZone.getDefault().id
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val (labelAr, labelEn) = withContext(Dispatchers.IO) {
+            val (labelAr, labelEn, countryCode) = withContext(Dispatchers.IO) {
                 resolveCityNames(ctx, lat, lon)
             }
             if (!isAdded || _binding == null) return@launch
@@ -426,14 +442,35 @@ class PrayersFragment : Fragment() {
             prefs.timezoneId = tzId
             prefs.customCityNameAr = labelAr
             prefs.customCityNameEn = labelEn
+
+            if (!prefs.hasManuallySetCalcMethod && !countryCode.isNullOrBlank()) {
+                val suggested = suggestMethodForCountry(countryCode)
+                if (suggested != null) {
+                    prefs.calcMethodIndex = suggested.ordinal
+                }
+            }
+
             refreshPrayerTimes()
             PrayerAlarmScheduler.scheduleTodayAndTomorrow(ctx)
-            Toast.makeText(ctx, R.string.gps_updated, Toast.LENGTH_SHORT).show()
+            if (!silent) {
+                Toast.makeText(ctx, R.string.gps_updated, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
+    private fun suggestMethodForCountry(countryCode: String): CalculationMethod? =
+        when (countryCode.uppercase(Locale.US)) {
+            "SA", "YE", "BH", "OM", "KW" -> CalculationMethod.UMM_AL_QURA
+            "AE" -> CalculationMethod.DUBAI
+            "QA" -> CalculationMethod.QATAR
+            "EG", "SD", "LY", "SY", "LB", "JO", "PS", "IQ" -> CalculationMethod.EGYPT
+            "PK", "IN", "BD", "AF" -> CalculationMethod.KARACHI
+            "US", "CA" -> CalculationMethod.ISNA
+            else -> CalculationMethod.MWL
+        }
+
     @Suppress("DEPRECATION")
-    private fun resolveCityNames(ctx: Context, lat: Double, lon: Double): Pair<String, String> {
+    private fun resolveCityNames(ctx: Context, lat: Double, lon: Double): Triple<String, String, String?> {
         val fallbackCoords = String.format(Locale.US, "%.2f°, %.2f°", lat, lon)
         return try {
             val geoAr = Geocoder(ctx, Locale("ar"))
@@ -447,9 +484,9 @@ class PrayersFragment : Fragment() {
             val cityEn = listOfNotNull(addrEn?.locality ?: addrEn?.adminArea, addrEn?.countryName)
                 .joinToString(", ")
                 .ifBlank { "Current Location ($fallbackCoords)" }
-            cityAr to cityEn
+            Triple(cityAr, cityEn, addrEn?.countryCode ?: addrAr?.countryCode)
         } catch (_: Exception) {
-            "موقعي الحالي ($fallbackCoords)" to "Current Location ($fallbackCoords)"
+            Triple("موقعي الحالي ($fallbackCoords)", "Current Location ($fallbackCoords)", null)
         }
     }
 }

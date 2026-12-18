@@ -44,6 +44,11 @@ object AdhkarData {
             "اللَّهُمَّ ارْحَمْ وَالِدَيْنَا كَمَا رَبَّوْنَا صِغَارًا.",
             "O Allah, have mercy on our parents as they raised us when we were small.",
             3
+        ),
+        DhikrItem(
+            "اللَّهُمَّ ارْحَمْ مَوْتَانَا وَمَوْتَى الْمُسْلِمِينَ.",
+            "O Allah, have mercy on our deceased and all deceased Muslims.",
+            3
         )
     )
 
@@ -76,6 +81,11 @@ object AdhkarData {
         DhikrItem(
             "اللَّهُمَّ ارْحَمْ وَالِدَيْنَا كَمَا رَبَّوْنَا صِغَارًا.",
             "O Allah, have mercy on our parents as they raised us when we were small.",
+            3
+        ),
+        DhikrItem(
+            "اللَّهُمَّ ارْحَمْ مَوْتَانَا وَمَوْتَى الْمُسْلِمِينَ.",
+            "O Allah, have mercy on our deceased and all deceased Muslims.",
             3
         )
     )

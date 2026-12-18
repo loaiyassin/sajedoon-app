@@ -5,21 +5,27 @@
 **تطبيق إسلامي شامل مجاني بالكامل (100% Free) وخالٍ من الإعلانات — باللغتين العربية والإنجليزية**
 
 > **اللهم ارحم والدينا كما ربونا صغاراً**
+> **اللهم ارحم موتانا وموتى المسلمين**
 
 ### 📥 تحميل التطبيق الجاهز (APK)
 حمّل أحدث نسخة جاهزة للتثبيت المباشر على هواتف أندرويد (`Android 7.0+`) من صفحة **[الإصدارات (Releases)](../../releases/latest)** (`Sajedoon.apk`).
 
-### ✨ مميزات التطبيق
+### ✨ مميزات التطبيق (الإصدار 1.1.0)
 - **مجاني بالكامل 100% ودون إنترنت:** بدون إعلانات أو اشتراكات، يعمل بالكامل دون اتصال.
-- **ثنائي اللغة (العربية / English):** تبديل فوري بين العربية (RTL) والإنجليزية (LTR).
-- **رتل القران الكريم:** المصحف الشريف كاملاً (624 صفحة) مدمج داخل التطبيق، مع تقليب سلس للصفحات، تكبير/تصغير، الوضع الليلي، حفظ العلامة المرجعية، وفهرس بحث كامل للـ 114 سورة.
-- **مواقيت الصلاة:** عدّاد تنازلي مباشر للصلاة القادمة، التاريخ الهجري والميلادي، تحديد الموقع عبر GPS أو اختيار المدينة يدوياً، طرق الحساب المعتمدة، وتنبيهات مواقيت الصلاة.
-- **اتجاه القبلة:** بوصلة تفاعلية دقيقة مع زاوية القبلة والمسافة إلى الكعبة المشرفة.
-- **الأذكار والمسبحة الإلكترونية:** أذكار الصباح والمساء وبعد الصلاة مع عدّاد تسبيح رقمي.
-- **خلفيات مساجد نقية بدون أي كتابة:** 5 خلفيات مدمجة يمكن التبديل بينها ومعاينتها بملء الشاشة بدون أي نص عليها.
+- **خط إسلامي واضح ومريح للقراءة:** استخدام خط **Noto Naskh Arabic** للواجهات وخط **Amiri** للأذكار والأدعية والعناوين.
+- **تحديد الموقع تلقائياً عبر GPS:** يحدد مدينتك وإحداثياتك وطريقة الحساب المناسبة تلقائياً عند أول تشغيل ويتحدث تلقائياً عند السفر.
+- **تنبيهات الأذان الذكية (الحرم المكي):**
+  - **التكبير فقط (مختصر — الافتراضي):** «الله أكبر، الله أكبر» بصوت مؤذن الحرم المكي.
+  - **الأذان كاملاً (الحرم المكي)** أو نغمة النظام أو الصامت.
+  - زر **تجربة الصوت** وزر **إيقاف الصوت** مباشرة داخل الإشعار، بالإضافة إلى **تذكير قبل الصلاة** بـ 10 أو 15 دقيقة.
+- **رتل القران الكريم:** المصحف الشريف كاملاً (624 صفحة) مدمج داخل التطبيق، مع تقليب سلس، تكبير/تصغير، الوضع الليلي، إبقاء الشاشة مضاءة أثناء التلاوة، حفظ العلامة المرجعية، وفهرس بحث للـ 114 سورة.
+- **اتجاه القبلة بأيقونة الكعبة الواضحة:** بوصلة تفاعلية مع أيقونة الكعبة المشرفة بارزة على مؤشر القبلة، ومؤشر تطابق علوي، وزاوية القبلة والمسافة إلى الكعبة.
+- **الأذكار والمسبحة (صفحة غير شفافة مريحة للعين):** خلفية صلبة هادئة بدون شفافية لتجنب تشتت الذهن، مع تكبير/تصغير خط الأذكار (`A-` / `A+`) وزر تصفير الكل وإبقاء الشاشة مضاءة.
+- **ودجت الشاشة الرئيسية (Home Screen Widget):** يعرض الصلاة القادمة ومواقيت الصلوات الخمس مباشرة على شاشة الهاتف.
+- **خلفيات مساجد نقية بدون أي كتابة:** 5 خلفيات مدمجة مع معاينة كاملة للشاشة بدون أي نص عليها.
 
 ### 👨‍💻 المطور
-**لؤي محمد الامين يس** — *اللهم ارحم والدينا كما ربونا صغاراً*
+**لؤي محمد الامين يس** — *اللهم ارحم والدينا كما ربونا صغاراً، اللهم ارحم موتانا وموتى المسلمين*
 
 </div>
 
@@ -30,21 +36,19 @@
 **Sajedoon** is a **100% free, ad-free, offline-ready** bilingual (Arabic & English) Android Islamic companion app.
 
 > *O Allah, have mercy on our parents as they raised us when we were small.*
+> *O Allah, have mercy on our deceased and all deceased Muslims.*
 
 ### Download Ready-to-Install APK
 Download `Sajedoon.apk` directly from the **[Releases](../../releases/latest)** section (supports Android 7.0 / API 24 through Android 15 / API 35).
 
-### Key Features
-- **Prayer Times:** Live countdown to the next prayer, Hijri & Gregorian dates, GPS auto-detection & city picker, multiple calculation methods (MWL, Umm al-Qura, Egypt, Dubai, Qatar, Karachi, ISNA), Shafi'i/Hanafi Asr, and prayer notifications.
-- **Recite the Holy Quran (`رتل القران الكريم`):** Complete 624-page Mushaf embedded offline with RTL swipe pagination, pinch/double-tap zoom, Night Mode, bookmarking, auto-resume, and searchable 114-Surah index.
-- **Qibla Compass:** Interactive compass with Qibla bearing angle and distance to the Kaaba.
-- **Adhkar & Digital Tasbih:** Morning, evening, and after-prayer adhkar plus persistent Tasbih counter.
-- **Clean Mosque Wallpapers:** 5 text-free mosque backgrounds with full-screen clean preview.
-
-### Building from Source
-1. Clone this repository.
-2. Download `big-quran.pdf` from the [v1.0.0 Release](../../releases/tag/v1.0.0) and place it in `app/src/main/assets/big-quran.pdf`.
-3. Open in Android Studio or build with `./gradlew assembleDebug` (JDK 17–21, Android SDK 35).
+### What's New in v1.1.0
+- **Automatic GPS Location Detection** on first launch with silent travel refresh and smart regional calculation method selection.
+- **Offline Makkah Adhan & Short Takbir Alerts:** Defaults to concise **Takbir Only**, with options for **Full Makkah Adhan**, **System Tone**, or **Off**, plus in-notification **Stop Sound**, **Test Sound**, and **10/15-min Pre-Prayer Reminders**.
+- **Opaque Reading Surfaces for Adhkar & Settings:** Distraction-free solid dark-emerald cards, adjustable Dhikr font size (`A-`/`A+`), and Reset All.
+- **Authentic Islamic Typography:** Bundled **Noto Naskh Arabic** + **Amiri** calligraphy fonts.
+- **Prominent Kaaba Icon on Qibla Pointer** with top alignment notch and Arabic/English cardinal directions.
+- **Home Screen Widget** showing the next prayer and daily prayer times.
+- **Keep Screen On** during Quran recitation and Adhkar reading.
 
 ### Developer
 **Loai Mohammed Al-Amin Yassin** (`لؤي محمد الامين يس`)

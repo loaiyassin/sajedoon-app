@@ -48,6 +48,10 @@ class PrefsManager(context: Context) {
         get() = prefs.getInt("calc_method", 0).coerceIn(0, CalculationMethod.entries.lastIndex)
         set(value) = prefs.edit().putInt("calc_method", value).apply()
 
+    var hasManuallySetCalcMethod: Boolean
+        get() = prefs.getBoolean("manual_calc_method", false)
+        set(value) = prefs.edit().putBoolean("manual_calc_method", value).apply()
+
     var hanafiAsr: Boolean
         get() = prefs.getBoolean("hanafi_asr", false)
         set(value) = prefs.edit().putBoolean("hanafi_asr", value).apply()
@@ -55,6 +59,29 @@ class PrefsManager(context: Context) {
     var notificationsEnabled: Boolean
         get() = prefs.getBoolean("notifications_enabled", true)
         set(value) = prefs.edit().putBoolean("notifications_enabled", value).apply()
+
+    /**
+     * 0 = Takbir only (default, recommended)
+     * 1 = Full Makkah Adhan
+     * 2 = System notification tone
+     * 3 = Silent / Off
+     */
+    var adhanMode: Int
+        get() = prefs.getInt("adhan_mode", ADHAN_TAKBIR).coerceIn(0, 3)
+        set(value) = prefs.edit().putInt("adhan_mode", value.coerceIn(0, 3)).apply()
+
+    /** 0 = off, 10 = 10 min before, 15 = 15 min before */
+    var preReminderMinutes: Int
+        get() = prefs.getInt("pre_reminder_min", 0)
+        set(value) = prefs.edit().putInt("pre_reminder_min", value).apply()
+
+    var hasAttemptedAutoGps: Boolean
+        get() = prefs.getBoolean("attempted_auto_gps", false)
+        set(value) = prefs.edit().putBoolean("attempted_auto_gps", value).apply()
+
+    var dhikrFontSizeSp: Int
+        get() = prefs.getInt("dhikr_font_sp", 20).coerceIn(15, 28)
+        set(value) = prefs.edit().putInt("dhikr_font_sp", value.coerceIn(15, 28)).apply()
 
     var lastQuranPage: Int
         get() = prefs.getInt("quran_last_page", 3) // Default: Al-Fatiha (index 3 = page 4)
@@ -95,6 +122,11 @@ class PrefsManager(context: Context) {
     }
 
     companion object {
+        const val ADHAN_TAKBIR = 0
+        const val ADHAN_FULL = 1
+        const val ADHAN_TONE = 2
+        const val ADHAN_OFF = 3
+
         val BACKGROUNDS = listOf(
             R.drawable.bg_mosque_1,
             R.drawable.bg_mosque_2,

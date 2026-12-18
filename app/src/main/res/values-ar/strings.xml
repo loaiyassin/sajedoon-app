@@ -34,6 +34,22 @@
     <string name="prayer_notif_title">حان الآن موعد صلاة %1$s</string>
     <string name="prayer_notif_body">حيّ على الصلاة — تطبيق ساجدون</string>
 
+    <!-- Adhan Audio & Pre-Prayer Reminder -->
+    <string name="adhan_mode_label">صوت تنبيه الأذان</string>
+    <string name="adhan_mode_takbir">التكبير فقط (مختصر — موصى به)</string>
+    <string name="adhan_mode_full">الأذان كاملاً (الحرم المكي)</string>
+    <string name="adhan_mode_tone">نغمة إشعار الهاتف</string>
+    <string name="adhan_mode_off">صامت / إيقاف</string>
+    <string name="adhan_test_btn">تجربة الصوت</string>
+    <string name="adhan_stop_btn">إيقاف الصوت</string>
+    <string name="adhan_playing_body">جاري تشغيل أذان الحرم المكي — اضغط إيقاف للإسكات</string>
+    <string name="pre_reminder_label">التذكير قبل الصلاة</string>
+    <string name="pre_reminder_off">إيقاف</string>
+    <string name="pre_reminder_10">قبل الصلاة بـ 10 دقائق</string>
+    <string name="pre_reminder_15">قبل الصلاة بـ 15 دقيقة</string>
+    <string name="pre_reminder_notif_title">تبقى %1$d دقيقة على صلاة %2$s</string>
+    <string name="pre_reminder_notif_body">استعد للصلاة والوضوء — تطبيق ساجدون</string>
+
     <!-- Quran Tab -->
     <string name="quran_title">رتل القران الكريم</string>
     <string name="quran_preparing">جاري تجهيز صفحات المصحف الشريف…</string>
@@ -56,7 +72,7 @@
     <string name="qibla_angle_format">زاوية القبلة: %1$.1f° من الشمال</string>
     <string name="qibla_distance_format">المسافة إلى الكعبة المشرفة: %1$d كم</string>
     <string name="qibla_aligned">أنت متجه نحو القبلة ✓</string>
-    <string name="qibla_turn_hint">ضع الهاتف بشكل أفقي وأدره حتى يشير السهم الذهبي للأعلى</string>
+    <string name="qibla_turn_hint">ضع الهاتف بشكل أفقي وأدره حتى تتطابق أيقونة الكعبة في الأعلى</string>
     <string name="qibla_no_sensor">مستشعر البوصلة غير متوفر في هذا الجهاز. يمكنك الاسترشاد بزاوية القبلة أعلاه.</string>
 
     <!-- Adhkar & Tasbih -->
@@ -65,6 +81,7 @@
     <string name="adhkar_evening">المساء</string>
     <string name="adhkar_after_prayer">بعد الصلاة</string>
     <string name="adhkar_tasbih">المسبحة</string>
+    <string name="adhkar_reset_all">تصفير الكل</string>
     <string name="tasbih_tap">اضغط للتسبيح</string>
     <string name="tasbih_reset">تصفير</string>
     <string name="tasbih_total">الإجمالي: %1$d</string>
@@ -79,7 +96,7 @@
     <string name="section_backgrounds">خلفيات التطبيق</string>
     <string name="backgrounds_subtitle">اختر خلفية للتطبيق من الصور المرفقة (اضغط للمعاينة الكاملة بدون أي كتابة)</string>
     <string name="preview_clean_bg">معاينة الصورة كاملة</string>
-    <string name="section_prayer_settings">إعدادات حساب الصلاة</string>
+    <string name="section_prayer_settings">إعدادات الصلاة والأذان</string>
     <string name="calc_method_label">طريقة الحساب</string>
     <string name="asr_method_label">المذهب الفقهي لصلاة العصر</string>
     <string name="asr_standard">الجمهور (الشافعي / المالكي / الحنبلي)</string>
@@ -93,5 +110,8 @@
     <string name="developer_name">لؤي محمد الامين يس</string>
     <string name="parents_dua_ar">اللهم ارحم والدينا كما ربونا صغاراً</string>
     <string name="parents_dua_en">O Allah, have mercy on our parents as they raised us when we were small</string>
-    <string name="app_version">الإصدار 1.0.0</string>
+    <string name="muslims_deceased_dua_ar">اللهم ارحم موتانا وموتى المسلمين</string>
+    <string name="muslims_deceased_dua_en">O Allah, have mercy on our deceased and all deceased Muslims</string>
+    <string name="app_version">الإصدار 1.1.0</string>
+    <string name="widget_description">مواقيت الصلاة والصلاة القادمة — ساجدون</string>
 </resources>

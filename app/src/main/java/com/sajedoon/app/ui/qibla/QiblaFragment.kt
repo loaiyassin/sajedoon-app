@@ -76,6 +76,7 @@ class QiblaFragment : Fragment(), SensorEventListener {
         val dist = PrayerTimeCalculator.distanceToKaabaKm(prefs.latitude, prefs.longitude)
 
         binding.tvQiblaCity.text = prefs.displayCityName(isAr)
+        binding.qiblaCompassView.isArabicLabels = isAr
         binding.qiblaCompassView.qiblaBearingDegrees = bearing.toFloat()
         binding.tvQiblaAngle.text = getString(R.string.qibla_angle_format, bearing)
         binding.tvQiblaDistance.text = getString(R.string.qibla_distance_format, dist)

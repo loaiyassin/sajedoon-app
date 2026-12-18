@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/solid_surface"
     android:clipToPadding="false"
     android:paddingHorizontal="16dp"
     android:paddingTop="40dp"
@@ -16,17 +17,18 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/sajedoon_display"
             android:text="@string/settings_title"
             android:textColor="@color/gold_soft"
-            android:textSize="24sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- Language Card -->
+        <!-- Language Card (Solid) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="@drawable/glass_card_bg"
+            android:background="@drawable/solid_card_bg"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -69,12 +71,12 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Clean Backgrounds Picker Card -->
+        <!-- Clean Backgrounds Picker Card (Solid) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="@drawable/glass_card_bg"
+            android:background="@drawable/solid_card_bg"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -105,7 +107,7 @@
                 android:id="@+id/btnPreviewCleanBg"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="10dp"
                 android:text="@string/preview_clean_bg"
                 android:textColor="@color/gold_soft"
@@ -114,12 +116,12 @@
                 app:strokeColor="@color/gold_accent" />
         </LinearLayout>
 
-        <!-- Prayer Settings Card -->
+        <!-- Prayer & Adhan Sound Settings Card (Solid) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="@drawable/glass_card_bg"
+            android:background="@drawable/solid_card_bg"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -131,12 +133,73 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchNotifications"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/prayer_alerts_label"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdhanMode"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_primary"
+                app:backgroundTint="@color/emerald_mid"
+                app:cornerRadius="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTestAdhan"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/adhan_test_btn"
+                    android:textColor="@color/gold_soft"
+                    android:textSize="13sp"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/gold_accent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStopAdhan"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:text="@string/adhan_stop_btn"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/gold_border" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPreReminder"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/text_primary"
+                app:backgroundTint="@color/emerald_mid"
+                app:cornerRadius="12dp" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCalcMethod"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:textColor="@color/text_primary"
                 app:backgroundTint="@color/emerald_mid"
                 app:cornerRadius="12dp" />
@@ -150,23 +213,14 @@
                 android:textColor="@color/text_primary"
                 app:backgroundTint="@color/emerald_mid"
                 app:cornerRadius="12dp" />
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/switchNotifications"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="@string/prayer_alerts_label"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- About & Developer & Parents Dua Card -->
+        <!-- About & Developer & Duas Card (Solid) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="@drawable/glass_card_bg"
+            android:background="@drawable/solid_card_bg"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="20dp">
@@ -174,9 +228,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/sajedoon_display"
                 android:text="@string/about_title"
                 android:textColor="@color/gold_soft"
-                android:textSize="18sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -206,35 +261,57 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/developer_name"
                 android:textColor="@color/text_primary"
-                android:textSize="18sp"
+                android:textSize="21sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/parents_dua_ar"
                 android:textColor="@color/gold_accent"
-                android:textSize="19sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:gravity="center"
                 android:text="@string/parents_dua_en"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:fontFamily="@font/sajedoon_display"
+                android:gravity="center"
+                android:text="@string/muslims_deceased_dua_ar"
+                android:textColor="@color/gold_soft"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:text="@string/muslims_deceased_dua_en"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
                 android:text="@string/app_version"
                 android:textColor="@color/text_muted"
                 android:textSize="12sp" />

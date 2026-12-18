@@ -5,9 +5,11 @@
         <item name="colorOnPrimary">@color/emerald_deep</item>
         <item name="colorSecondary">@color/emerald_mid</item>
         <item name="colorOnSecondary">@color/text_primary</item>
-        <item name="android:colorBackground">@color/emerald_deep</item>
-        <item name="colorSurface">@color/emerald_dark</item>
+        <item name="android:colorBackground">@color/solid_surface</item>
+        <item name="colorSurface">@color/solid_card</item>
         <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:fontFamily">@font/sajedoon_ui</item>
+        <item name="fontFamily">@font/sajedoon_ui</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/glass_nav</item>
         <item name="android:windowTranslucentStatus">false</item>

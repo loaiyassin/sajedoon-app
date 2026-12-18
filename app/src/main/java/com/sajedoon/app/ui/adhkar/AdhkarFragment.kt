@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.TypedValue
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
@@ -30,6 +31,7 @@ class AdhkarFragment : Fragment() {
     private val morningList = AdhkarData.morningAdhkar()
     private val eveningList = AdhkarData.eveningAdhkar()
     private val afterPrayerList = AdhkarData.afterPrayerAdhkar()
+    private var currentList: List<DhikrItem> = morningList
 
     private lateinit var adapter: DhikrAdapter
 
@@ -46,12 +48,36 @@ class AdhkarFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         prefs = PrefsManager(requireContext())
 
-        adapter = DhikrAdapter(morningList, prefs.language == "ar") { itemView, done ->
+        adapter = DhikrAdapter(
+            items = morningList,
+            isArabic = prefs.language == "ar",
+            fontSizeSp = prefs.dhikrFontSizeSp
+        ) { itemView, done ->
             itemView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             if (done) vibrateShort(35L)
         }
         binding.rvAdhkar.layoutManager = LinearLayoutManager(requireContext())
         binding.rvAdhkar.adapter = adapter
+
+        binding.btnFontDecrease.setOnClickListener {
+            prefs.dhikrFontSizeSp = prefs.dhikrFontSizeSp - 2
+            adapter.updateFontSize(prefs.dhikrFontSizeSp)
+        }
+
+        binding.btnFontIncrease.setOnClickListener {
+            prefs.dhikrFontSizeSp = prefs.dhikrFontSizeSp + 2
+            adapter.updateFontSize(prefs.dhikrFontSizeSp)
+        }
+
+        binding.btnResetAllAdhkar.setOnClickListener {
+            if (binding.tasbihContainer.visibility == View.VISIBLE) {
+                prefs.tasbihCount = 0
+                updateTasbihUi()
+            } else {
+                currentList.forEach { it.currentCount = 0 }
+                adapter.notifyDataSetChanged()
+            }
+        }
 
         binding.chipGroupAdhkar.setOnCheckedStateChangeListener { _, checkedIds ->
             val id = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
@@ -72,6 +98,7 @@ class AdhkarFragment : Fragment() {
     }
 
     private fun showAdhkarList(list: List<DhikrItem>) {
+        currentList = list
         binding.tasbihContainer.visibility = View.GONE
         binding.rvAdhkar.visibility = View.VISIBLE
         adapter.submitList(list)
@@ -159,11 +186,17 @@ class AdhkarFragment : Fragment() {
     private class DhikrAdapter(
         private var items: List<DhikrItem>,
         private val isArabic: Boolean,
+        private var fontSizeSp: Int,
         private val onTap: (View, Boolean) -> Unit
     ) : RecyclerView.Adapter<DhikrAdapter.VH>() {
 
         fun submitList(newItems: List<DhikrItem>) {
             items = newItems
+            notifyDataSetChanged()
+        }
+
+        fun updateFontSize(sp: Int) {
+            fontSizeSp = sp
             notifyDataSetChanged()
         }
 
@@ -180,6 +213,7 @@ class AdhkarFragment : Fragment() {
             val ctx = holder.itemView.context
 
             holder.tvArabic.text = item.arabic
+            holder.tvArabic.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp.toFloat())
             holder.tvEnglish.text = item.english
             holder.tvEnglish.visibility = if (isArabic) View.GONE else View.VISIBLE
 

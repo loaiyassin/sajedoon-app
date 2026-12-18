@@ -3,18 +3,76 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/solid_surface"
     android:orientation="vertical"
     android:paddingHorizontal="16dp"
     android:paddingTop="40dp"
     android:paddingBottom="12dp">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Header Row: Title + Font Size Controls + Reset All -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/adhkar_title"
-        android:textColor="@color/gold_soft"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/sajedoon_display"
+            android:text="@string/adhkar_title"
+            android:textColor="@color/gold_soft"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFontDecrease"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="A-"
+            android:textColor="@color/gold_soft"
+            android:textSize="12sp"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/gold_border" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFontIncrease"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="40dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="A+"
+            android:textColor="@color/gold_soft"
+            android:textSize="12sp"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/gold_border" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnResetAllAdhkar"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/adhkar_reset_all"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            app:backgroundTint="@color/emerald_mid"
+            app:cornerRadius="10dp" />
+    </LinearLayout>
 
     <!-- Category Chips -->
     <HorizontalScrollView
@@ -62,7 +120,7 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- Adhkar RecyclerView -->
+    <!-- Adhkar RecyclerView (Solid Distraction-Free Surface) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvAdhkar"
         android:layout_width="match_parent"
@@ -72,7 +130,7 @@
         android:clipToPadding="false"
         android:paddingBottom="16dp" />
 
-    <!-- Digital Tasbih Panel -->
+    <!-- Digital Tasbih Panel (Solid Card) -->
     <ScrollView
         android:id="@+id/tasbihContainer"
         android:layout_width="match_parent"
@@ -84,7 +142,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/glass_card_bg"
+            android:background="@drawable/solid_card_bg"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="24dp">
@@ -93,10 +151,11 @@
                 android:id="@+id/tvTasbihPhrase"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="سُبْحَانَ اللَّهِ"
                 android:textColor="@color/gold_soft"
-                android:textSize="26sp"
+                android:textSize="30sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -157,7 +216,7 @@
                     android:id="@+id/btnNextPhrase"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="44dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:text="التالي / Next"
@@ -168,7 +227,7 @@
                     android:id="@+id/btnTasbihReset"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
                     android:text="@string/tasbih_reset"
                     android:textColor="@color/gold_soft"
