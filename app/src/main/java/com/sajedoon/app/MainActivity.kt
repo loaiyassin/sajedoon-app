@@ -47,18 +47,15 @@ class MainActivity : AppCompatActivity() {
 
         activeTabId = savedInstanceState?.getInt(KEY_ACTIVE_TAB, R.id.nav_prayers) ?: R.id.nav_prayers
 
+        // Set initial selected item BEFORE attaching the listener to prevent duplicate switchToTab calls
+        binding.bottomNavigation.selectedItemId = activeTabId
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             switchToTab(item.itemId)
             true
         }
+        binding.bottomNavigation.setOnItemReselectedListener { /* no-op */ }
 
-        if (savedInstanceState == null) {
-            binding.bottomNavigation.selectedItemId = activeTabId
-            switchToTab(activeTabId)
-        } else {
-            binding.bottomNavigation.selectedItemId = activeTabId
-            updateScreenBehavior(activeTabId)
-        }
+        switchToTab(activeTabId)
 
         requestNotificationsIfNeeded()
         PrayerAlarmScheduler.scheduleTodayAndTomorrow(this)
@@ -84,24 +81,45 @@ class MainActivity : AppCompatActivity() {
         activeTabId = itemId
         val tag = tagForTab(itemId)
         val fm = supportFragmentManager
-        val tx = fm.beginTransaction()
+        if (!fm.isStateSaved) {
+            fm.executePendingTransactions()
+        }
 
-        val allTags = listOf(TAG_PRAYERS, TAG_QURAN, TAG_QIBLA, TAG_ADHKAR, TAG_SETTINGS)
-        for (t in allTags) {
-            val f = fm.findFragmentByTag(t)
-            if (f != null && t != tag) {
-                tx.hide(f)
+        val tx = fm.beginTransaction()
+        var target: Fragment? = null
+        val seenTags = mutableSetOf<String>()
+
+        // Walk ALL attached fragments to hide non-active tabs and remove any stale duplicates
+        for (f in fm.fragments) {
+            val fTag = f.tag
+            if (fTag == null) continue
+            if (fTag == tag) {
+                if (target == null) {
+                    target = f
+                } else {
+                    tx.remove(f)
+                }
+            } else if (seenTags.add(fTag)) {
+                if (!f.isHidden) {
+                    tx.hide(f)
+                }
+            } else {
+                tx.remove(f)
             }
         }
 
-        var target = fm.findFragmentByTag(tag)
         if (target == null) {
             target = createFragment(itemId)
             tx.add(R.id.fragmentContainer, target, tag)
-        } else {
+        } else if (target.isHidden) {
             tx.show(target)
         }
-        tx.commit()
+
+        if (!fm.isStateSaved) {
+            tx.commitNow()
+        } else {
+            tx.commitAllowingStateLoss()
+        }
 
         updateScreenBehavior(itemId)
     }
