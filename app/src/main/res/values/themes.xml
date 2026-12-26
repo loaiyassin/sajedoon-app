@@ -1,24 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Classic Emerald (Default Dark) -->
     <style name="Theme.Sajedoon" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/gold_accent</item>
-        <item name="colorOnPrimary">@color/emerald_deep</item>
-        <item name="colorSecondary">@color/emerald_mid</item>
-        <item name="colorOnSecondary">@color/text_primary</item>
-        <item name="android:colorBackground">@color/solid_surface</item>
-        <item name="colorSurface">@color/solid_card</item>
-        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorPrimary">#D4AF37</item>
+        <item name="colorOnPrimary">#071A1C</item>
+        <item name="colorSecondary">#155254</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#18484B</item>
+        <item name="colorOnSecondaryContainer">#F0D78C</item>
+        <item name="colorSurfaceContainer">#0F2B2E</item>
+        <item name="colorOutline">#48D4AF37</item>
+        <item name="android:colorBackground">#071A1C</item>
+        <item name="colorSurface">#0F2B2E</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+
+        <item name="sajedoonSurface">#071A1C</item>
+        <item name="sajedoonCard">#0F2B2E</item>
+        <item name="sajedoonCardBorder">#48D4AF37</item>
+        <item name="sajedoonAccent">#D4AF37</item>
+        <item name="sajedoonAccentSoft">#F0D78C</item>
+        <item name="sajedoonButtonFill">#155254</item>
+        <item name="sajedoonButtonText">#FFFFFF</item>
+        <item name="sajedoonActiveRow">#44D4AF37</item>
+        <item name="sajedoonNavBg">#0A2124</item>
+        <item name="sajedoonTextPrimary">#FFFFFF</item>
+        <item name="sajedoonTextSecondary">#D8E8E6</item>
+        <item name="sajedoonTextMuted">#A4C0BD</item>
+
         <item name="android:fontFamily">@font/sajedoon_ui</item>
         <item name="fontFamily">@font/sajedoon_ui</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@color/glass_nav</item>
+        <item name="android:navigationBarColor">#071A1C</item>
         <item name="android:windowTranslucentStatus">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
-    <style name="Theme.Sajedoon.Fullscreen" parent="Theme.Sajedoon">
-        <item name="android:windowFullscreen">true</item>
+    <!-- Midnight Navy -->
+    <style name="Theme.Sajedoon.Navy" parent="Theme.Sajedoon">
+        <item name="colorPrimary">#E0B85C</item>
+        <item name="colorOnPrimary">#0A1628</item>
+        <item name="colorSecondary">#1B355C</item>
+        <item name="colorSecondaryContainer">#1E3B66</item>
+        <item name="colorOnSecondaryContainer">#F4D98E</item>
+        <item name="colorSurfaceContainer">#132440</item>
+        <item name="colorOutline">#4CE0B85C</item>
+        <item name="android:colorBackground">#0A1628</item>
+        <item name="colorSurface">#132440</item>
+        <item name="android:navigationBarColor">#0A1628</item>
+
+        <item name="sajedoonSurface">#0A1628</item>
+        <item name="sajedoonCard">#132440</item>
+        <item name="sajedoonCardBorder">#4CE0B85C</item>
+        <item name="sajedoonAccent">#E0B85C</item>
+        <item name="sajedoonAccentSoft">#F4D98E</item>
+        <item name="sajedoonButtonFill">#1B355C</item>
+        <item name="sajedoonButtonText">#FFFFFF</item>
+        <item name="sajedoonActiveRow">#44E0B85C</item>
+        <item name="sajedoonNavBg">#0E1D34</item>
+        <item name="sajedoonTextPrimary">#FFFFFF</item>
+        <item name="sajedoonTextSecondary">#D4E0F2</item>
+        <item name="sajedoonTextMuted">#9CB0CC</item>
+    </style>
+
+    <!-- Calm Olive -->
+    <style name="Theme.Sajedoon.Olive" parent="Theme.Sajedoon">
+        <item name="colorPrimary">#D4AF37</item>
+        <item name="colorOnPrimary">#131C14</item>
+        <item name="colorSecondary">#2B422E</item>
+        <item name="colorSecondaryContainer">#2E4831</item>
+        <item name="colorOnSecondaryContainer">#ECD68C</item>
+        <item name="colorSurfaceContainer">#1E2C20</item>
+        <item name="colorOutline">#48D4AF37</item>
+        <item name="android:colorBackground">#131C14</item>
+        <item name="colorSurface">#1E2C20</item>
+        <item name="android:navigationBarColor">#131C14</item>
+
+        <item name="sajedoonSurface">#131C14</item>
+        <item name="sajedoonCard">#1E2C20</item>
+        <item name="sajedoonCardBorder">#48D4AF37</item>
+        <item name="sajedoonAccent">#D4AF37</item>
+        <item name="sajedoonAccentSoft">#ECD68C</item>
+        <item name="sajedoonButtonFill">#2B422E</item>
+        <item name="sajedoonButtonText">#FFFFFF</item>
+        <item name="sajedoonActiveRow">#44D4AF37</item>
+        <item name="sajedoonNavBg">#182419</item>
+        <item name="sajedoonTextPrimary">#FFFFFF</item>
+        <item name="sajedoonTextSecondary">#DAE6DA</item>
+        <item name="sajedoonTextMuted">#A5B8A6</item>
+    </style>
+
+    <!-- Obsidian Charcoal -->
+    <style name="Theme.Sajedoon.Charcoal" parent="Theme.Sajedoon">
+        <item name="colorPrimary">#E0BC64</item>
+        <item name="colorOnPrimary">#121316</item>
+        <item name="colorSecondary">#2B2E38</item>
+        <item name="colorSecondaryContainer">#2F3340</item>
+        <item name="colorOnSecondaryContainer">#F3DBA0</item>
+        <item name="colorSurfaceContainer">#1C1E24</item>
+        <item name="colorOutline">#48E0BC64</item>
+        <item name="android:colorBackground">#121316</item>
+        <item name="colorSurface">#1C1E24</item>
+        <item name="android:navigationBarColor">#121316</item>
+
+        <item name="sajedoonSurface">#121316</item>
+        <item name="sajedoonCard">#1C1E24</item>
+        <item name="sajedoonCardBorder">#48E0BC64</item>
+        <item name="sajedoonAccent">#E0BC64</item>
+        <item name="sajedoonAccentSoft">#F3DBA0</item>
+        <item name="sajedoonButtonFill">#2B2E38</item>
+        <item name="sajedoonButtonText">#FFFFFF</item>
+        <item name="sajedoonActiveRow">#40E0BC64</item>
+        <item name="sajedoonNavBg">#17181D</item>
+        <item name="sajedoonTextPrimary">#FFFFFF</item>
+        <item name="sajedoonTextSecondary">#D8DCE3</item>
+        <item name="sajedoonTextMuted">#9DA3AF</item>
+    </style>
+
+    <!-- Warm Sand (Light Theme) -->
+    <style name="Theme.Sajedoon.Light" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#0F5C52</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#0F5C52</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#D6EAE5</item>
+        <item name="colorOnSecondaryContainer">#0F4A42</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorOutline">#45B08B3C</item>
+        <item name="android:colorBackground">#F5F0E6</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#172524</item>
+
+        <item name="sajedoonSurface">#F5F0E6</item>
+        <item name="sajedoonCard">#FFFFFF</item>
+        <item name="sajedoonCardBorder">#3CB08B3C</item>
+        <item name="sajedoonAccent">#B08624</item>
+        <item name="sajedoonAccentSoft">#0F5C52</item>
+        <item name="sajedoonButtonFill">#0F5C52</item>
+        <item name="sajedoonButtonText">#FFFFFF</item>
+        <item name="sajedoonActiveRow">#28B08624</item>
+        <item name="sajedoonNavBg">#ECE4D4</item>
+        <item name="sajedoonTextPrimary">#172524</item>
+        <item name="sajedoonTextSecondary">#465B59</item>
+        <item name="sajedoonTextMuted">#6B7F7D</item>
+
+        <item name="android:fontFamily">@font/sajedoon_ui</item>
+        <item name="fontFamily">@font/sajedoon_ui</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">#F5F0E6</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 </resources>

@@ -1,15 +1,15 @@
 package com.sajedoon.app.ui.settings
 
-import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,14 +21,15 @@ import com.sajedoon.app.data.PrefsManager
 import com.sajedoon.app.databinding.FragmentSettingsBinding
 import com.sajedoon.app.notifications.AdhanPlayerService
 import com.sajedoon.app.notifications.PrayerAlarmScheduler
-import com.sajedoon.app.ui.BackgroundPreviewActivity
+import com.sajedoon.app.ui.AppThemeOption
+import com.sajedoon.app.ui.ThemeHelper
 
 class SettingsFragment : Fragment() {
 
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
     private lateinit var prefs: PrefsManager
-    private lateinit var bgAdapter: BackgroundThumbAdapter
+    private lateinit var themeAdapter: ThemeSwatchAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,7 +45,7 @@ class SettingsFragment : Fragment() {
         prefs = PrefsManager(requireContext())
 
         setupLanguageButtons()
-        setupBackgroundPicker()
+        setupThemePicker()
         setupPrayerSettings()
     }
 
@@ -67,33 +68,35 @@ class SettingsFragment : Fragment() {
     private fun updateLanguageButtonStyles() {
         val ctx = requireContext()
         val isAr = prefs.language == "ar"
-        val activeBg = ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.emerald_mid))
-        val inactiveBg = ColorStateList.valueOf(ContextCompat.getColor(ctx, android.R.color.transparent))
+        val activeFill = ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonButtonFill)
+        val activeText = ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonButtonText)
+        val inactiveText = ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonTextPrimary)
+        val activeBg = ColorStateList.valueOf(activeFill)
+        val inactiveBg = ColorStateList.valueOf(Color.TRANSPARENT)
 
         binding.btnLangArabic.backgroundTintList = if (isAr) activeBg else inactiveBg
+        binding.btnLangArabic.setTextColor(if (isAr) activeText else inactiveText)
         binding.btnLangEnglish.backgroundTintList = if (!isAr) activeBg else inactiveBg
+        binding.btnLangEnglish.setTextColor(if (!isAr) activeText else inactiveText)
     }
 
-    private fun setupBackgroundPicker() {
-        bgAdapter = BackgroundThumbAdapter(
-            backgrounds = PrefsManager.BACKGROUNDS,
-            selectedIndex = prefs.backgroundIndex
-        ) { index ->
-            prefs.backgroundIndex = index
-            bgAdapter.setSelected(index)
-            (activity as? MainActivity)?.refreshBackground()
-        }
-
-        binding.rvBackgrounds.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        binding.rvBackgrounds.adapter = bgAdapter
-
-        binding.btnPreviewCleanBg.setOnClickListener {
-            val intent = Intent(requireContext(), BackgroundPreviewActivity::class.java).apply {
-                putExtra(BackgroundPreviewActivity.EXTRA_BG_RES, prefs.currentBackgroundDrawable())
+    private fun setupThemePicker() {
+        val isAr = prefs.language == "ar"
+        themeAdapter = ThemeSwatchAdapter(
+            themes = ThemeHelper.themes,
+            selectedIndex = prefs.themeIndex,
+            isArabic = isAr
+        ) { selected ->
+            if (prefs.themeIndex != selected.index) {
+                prefs.themeIndex = selected.index
+                themeAdapter.setSelected(selected.index)
+                (activity as? MainActivity)?.applyThemeAndRecreate()
             }
-            startActivity(intent)
         }
+
+        binding.rvThemes.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.rvThemes.adapter = themeAdapter
     }
 
     private fun setupPrayerSettings() {
@@ -220,11 +223,12 @@ class SettingsFragment : Fragment() {
         binding.btnAsrMethod.text = "${getString(R.string.asr_method_label)}: $asrLabel"
     }
 
-    private class BackgroundThumbAdapter(
-        private val backgrounds: List<Int>,
+    private class ThemeSwatchAdapter(
+        private val themes: List<AppThemeOption>,
         private var selectedIndex: Int,
-        private val onSelect: (Int) -> Unit
-    ) : RecyclerView.Adapter<BackgroundThumbAdapter.VH>() {
+        private val isArabic: Boolean,
+        private val onSelect: (AppThemeOption) -> Unit
+    ) : RecyclerView.Adapter<ThemeSwatchAdapter.VH>() {
 
         fun setSelected(index: Int) {
             val prev = selectedIndex
@@ -235,29 +239,49 @@ class SettingsFragment : Fragment() {
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
             val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_background_thumb, parent, false)
+                .inflate(R.layout.item_theme_swatch, parent, false)
             return VH(v)
         }
 
-        override fun getItemCount(): Int = backgrounds.size
+        override fun getItemCount(): Int = themes.size
 
         override fun onBindViewHolder(holder: VH, position: Int) {
             val ctx = holder.itemView.context
-            holder.ivThumb.setImageResource(backgrounds[position])
+            val option = themes[position]
+            val density = ctx.resources.displayMetrics.density
+
+            holder.previewBg.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(option.previewSurface)
+                setStroke((2 * density).toInt(), option.previewAccent)
+            }
+            holder.cardDot.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(option.previewCard)
+            }
+            holder.accentDot.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(option.previewAccent)
+            }
+
+            holder.tvName.text = if (isArabic) option.nameAr else option.nameEn
 
             val isSelected = position == selectedIndex
-            val density = ctx.resources.displayMetrics.density
-            holder.card.strokeWidth = ((if (isSelected) 3 else 1) * density).toInt()
-            holder.card.strokeColor = ContextCompat.getColor(
-                ctx,
-                if (isSelected) R.color.gold_accent else R.color.gold_border
-            )
-            holder.card.setOnClickListener { onSelect(position) }
+            holder.card.strokeWidth = ((if (isSelected) 2.5f else 1f) * density).toInt()
+            holder.card.strokeColor = if (isSelected) {
+                ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonAccent)
+            } else {
+                ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonCardBorder)
+            }
+            holder.card.setOnClickListener { onSelect(option) }
         }
 
         class VH(v: View) : RecyclerView.ViewHolder(v) {
-            val card: MaterialCardView = v.findViewById(R.id.cardBgThumb)
-            val ivThumb: ImageView = v.findViewById(R.id.ivBgThumb)
+            val card: MaterialCardView = v.findViewById(R.id.cardThemeSwatch)
+            val previewBg: View = v.findViewById(R.id.swatchPreviewBg)
+            val cardDot: View = v.findViewById(R.id.swatchCardDot)
+            val accentDot: View = v.findViewById(R.id.swatchAccentDot)
+            val tvName: TextView = v.findViewById(R.id.tvThemeName)
         }
     }
 }

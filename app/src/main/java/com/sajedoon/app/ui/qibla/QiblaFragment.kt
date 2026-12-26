@@ -15,6 +15,7 @@ import com.sajedoon.app.R
 import com.sajedoon.app.data.PrayerTimeCalculator
 import com.sajedoon.app.data.PrefsManager
 import com.sajedoon.app.databinding.FragmentQiblaBinding
+import com.sajedoon.app.ui.ThemeHelper
 
 class QiblaFragment : Fragment(), SensorEventListener {
     private var _binding: FragmentQiblaBinding? = null
@@ -70,7 +71,8 @@ class QiblaFragment : Fragment(), SensorEventListener {
         sensorManager?.unregisterListener(this)
     }
 
-    private fun refreshLocationInfo() {
+    fun refreshLocationInfo() {
+        if (_binding == null || !isAdded) return
         val isAr = prefs.language == "ar"
         val bearing = PrayerTimeCalculator.qiblaBearing(prefs.latitude, prefs.longitude)
         val dist = PrayerTimeCalculator.distanceToKaabaKm(prefs.latitude, prefs.longitude)
@@ -123,7 +125,7 @@ class QiblaFragment : Fragment(), SensorEventListener {
             } else {
                 binding.tvQiblaStatus.text = getString(R.string.qibla_turn_hint)
                 binding.tvQiblaStatus.setTextColor(
-                    ContextCompat.getColor(requireContext(), R.color.text_secondary)
+                    ThemeHelper.resolveAttrColor(requireContext(), R.attr.sajedoonTextSecondary)
                 )
             }
         }

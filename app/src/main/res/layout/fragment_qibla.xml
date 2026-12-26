@@ -2,10 +2,11 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/sajedoonSurface"
     android:clipToPadding="false"
     android:fillViewport="true"
     android:paddingHorizontal="16dp"
-    android:paddingTop="40dp"
+    android:paddingTop="14dp"
     android:paddingBottom="24dp">
 
     <LinearLayout
@@ -15,25 +16,17 @@
         android:orientation="vertical">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/qibla_title"
-            android:textColor="@color/gold_soft"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <TextView
             android:id="@+id/tvQiblaCity"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp" />
+            android:textColor="?attr/sajedoonTextPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:background="@drawable/glass_card_bg"
             android:gravity="center_horizontal"
             android:orientation="vertical"
@@ -52,7 +45,7 @@
                 android:layout_marginTop="8dp"
                 android:gravity="center"
                 android:text="@string/qibla_turn_hint"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="14sp" />
 
             <TextView
@@ -60,7 +53,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -69,7 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="14sp" />
         </LinearLayout>
 

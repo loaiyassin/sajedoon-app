@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="sajedoonSurface" format="color" />
+    <attr name="sajedoonCard" format="color" />
+    <attr name="sajedoonCardBorder" format="color" />
+    <attr name="sajedoonAccent" format="color" />
+    <attr name="sajedoonAccentSoft" format="color" />
+    <attr name="sajedoonButtonFill" format="color" />
+    <attr name="sajedoonButtonText" format="color" />
+    <attr name="sajedoonActiveRow" format="color" />
+    <attr name="sajedoonNavBg" format="color" />
+    <attr name="sajedoonTextPrimary" format="color" />
+    <attr name="sajedoonTextSecondary" format="color" />
+    <attr name="sajedoonTextMuted" format="color" />
+</resources>

@@ -22,38 +22,23 @@
         android:id="@+id/quranTopBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/glass_card_strong"
+        android:background="?attr/sajedoonNavBg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="12dp"
-        android:paddingTop="36dp"
-        android:paddingBottom="10dp"
+        android:paddingVertical="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvQuranPageInfo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvQuranHeader"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/quran_title"
-                android:textColor="@color/gold_soft"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvQuranPageInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-        </LinearLayout>
+            android:textColor="?attr/sajedoonTextPrimary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSurahIndex"
@@ -61,12 +46,14 @@
             android:layout_width="wrap_content"
             android:layout_height="36dp"
             android:layout_marginEnd="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:paddingHorizontal="10dp"
             android:text="@string/quran_surah_index"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/sajedoonButtonText"
             android:textSize="12sp"
-            app:backgroundTint="@color/emerald_mid"
+            app:backgroundTint="?attr/sajedoonButtonFill"
             app:cornerRadius="10dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -74,13 +61,15 @@
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
             android:layout_height="36dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:paddingHorizontal="10dp"
             android:text="@string/quran_go_to_page"
-            android:textColor="@color/gold_soft"
+            android:textColor="?attr/sajedoonAccentSoft"
             android:textSize="12sp"
             app:cornerRadius="10dp"
-            app:strokeColor="@color/gold_accent" />
+            app:strokeColor="?attr/sajedoonAccent" />
     </LinearLayout>
 
     <!-- Bottom Floating Reading Controls -->
@@ -88,7 +77,7 @@
         android:id="@+id/quranBottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/glass_card_strong"
+        android:background="?attr/sajedoonNavBg"
         android:orientation="vertical"
         android:paddingHorizontal="14dp"
         android:paddingVertical="10dp"
@@ -104,9 +93,9 @@
             android:stepSize="1"
             android:valueFrom="1"
             android:valueTo="624"
-            app:thumbColor="@color/gold_accent"
-            app:trackColorActive="@color/gold_accent"
-            app:trackColorInactive="@color/emerald_mid" />
+            app:thumbColor="?attr/sajedoonAccent"
+            app:trackColorActive="?attr/sajedoonAccent"
+            app:trackColorInactive="?attr/sajedoonCardBorder" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -121,7 +110,7 @@
                 android:layout_height="36dp"
                 android:layout_weight="1"
                 android:text="@string/quran_bookmark"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -131,7 +120,7 @@
                 android:layout_height="36dp"
                 android:layout_weight="1"
                 android:text="@string/quran_bookmark"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -142,7 +131,7 @@
                 android:layout_height="36dp"
                 android:layout_weight="1"
                 android:text="@string/quran_night_mode"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/sajedoonTextPrimary"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
@@ -152,7 +141,7 @@
         android:id="@+id/loadingOverlay"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/emerald_deep"
+        android:background="?attr/sajedoonSurface"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="32dp"
@@ -166,7 +155,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/quran_title"
-            android:textColor="@color/gold_soft"
+            android:textColor="?attr/sajedoonAccentSoft"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -177,7 +166,7 @@
             android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="@string/quran_preparing"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/sajedoonTextSecondary"
             android:textSize="15sp" />
 
         <ProgressBar
@@ -187,7 +176,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:max="100"
-            android:progressTint="@color/gold_accent" />
+            android:progressTint="?attr/sajedoonAccent" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

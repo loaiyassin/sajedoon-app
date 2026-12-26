@@ -21,6 +21,7 @@ import com.sajedoon.app.data.AdhkarData
 import com.sajedoon.app.data.DhikrItem
 import com.sajedoon.app.data.PrefsManager
 import com.sajedoon.app.databinding.FragmentAdhkarBinding
+import com.sajedoon.app.ui.ThemeHelper
 
 class AdhkarFragment : Fragment() {
 
@@ -224,7 +225,7 @@ class AdhkarFragment : Fragment() {
                 holder.card.alpha = 0.72f
             } else {
                 holder.tvCounter.text = "${item.currentCount} / ${item.targetCount}"
-                holder.tvCounter.setTextColor(ContextCompat.getColor(ctx, R.color.gold_soft))
+                holder.tvCounter.setTextColor(ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonAccentSoft))
                 holder.card.alpha = 1.0f
             }
 

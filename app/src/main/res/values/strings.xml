@@ -89,13 +89,13 @@
     <string name="adhkar_done">Completed ✓</string>
 
     <!-- Settings & About -->
+    <string name="open_menu_desc">Open menu</string>
     <string name="settings_title">Settings &amp; About</string>
     <string name="section_language">Language</string>
     <string name="lang_arabic">العربية</string>
     <string name="lang_english">English</string>
-    <string name="section_backgrounds">App Backgrounds</string>
-    <string name="backgrounds_subtitle">Choose a clean mosque background (tap preview for full image with zero text)</string>
-    <string name="preview_clean_bg">Full Clean Preview</string>
+    <string name="section_themes">App Color Theme</string>
+    <string name="themes_subtitle">Choose a clean solid color theme for the entire app</string>
     <string name="section_prayer_settings">Prayer &amp; Adhan Settings</string>
     <string name="calc_method_label">Calculation Method</string>
     <string name="asr_method_label">Asr Juristic Method</string>
@@ -112,6 +112,6 @@
     <string name="parents_dua_en">O Allah, have mercy on our parents as they raised us when we were small</string>
     <string name="muslims_deceased_dua_ar">اللهم ارحم موتانا وموتى المسلمين</string>
     <string name="muslims_deceased_dua_en">O Allah, have mercy on our deceased and all deceased Muslims</string>
-    <string name="app_version">Version 1.1.2</string>
+    <string name="app_version">Version 1.2.0</string>
     <string name="widget_description">Sajedoon Prayer Times &amp; Next Prayer</string>
 </resources>

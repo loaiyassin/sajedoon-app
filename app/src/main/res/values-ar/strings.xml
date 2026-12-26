@@ -89,13 +89,13 @@
     <string name="adhkar_done">تم بحمد الله ✓</string>
 
     <!-- Settings & About -->
+    <string name="open_menu_desc">فتح القائمة</string>
     <string name="settings_title">الإعدادات وعن التطبيق</string>
     <string name="section_language">لغة التطبيق</string>
     <string name="lang_arabic">العربية</string>
     <string name="lang_english">English</string>
-    <string name="section_backgrounds">خلفيات التطبيق</string>
-    <string name="backgrounds_subtitle">اختر خلفية للتطبيق من الصور المرفقة (اضغط للمعاينة الكاملة بدون أي كتابة)</string>
-    <string name="preview_clean_bg">معاينة الصورة كاملة</string>
+    <string name="section_themes">ألوان ومظهر التطبيق</string>
+    <string name="themes_subtitle">اختر لونًا موحدًا هادئًا لخلفية وثيم التطبيق بالكامل</string>
     <string name="section_prayer_settings">إعدادات الصلاة والأذان</string>
     <string name="calc_method_label">طريقة الحساب</string>
     <string name="asr_method_label">المذهب الفقهي لصلاة العصر</string>
@@ -112,6 +112,6 @@
     <string name="parents_dua_en">O Allah, have mercy on our parents as they raised us when we were small</string>
     <string name="muslims_deceased_dua_ar">اللهم ارحم موتانا وموتى المسلمين</string>
     <string name="muslims_deceased_dua_en">O Allah, have mercy on our deceased and all deceased Muslims</string>
-    <string name="app_version">الإصدار 1.1.2</string>
+    <string name="app_version">الإصدار 1.2.0</string>
     <string name="widget_description">مواقيت الصلاة والصلاة القادمة — ساجدون</string>
 </resources>

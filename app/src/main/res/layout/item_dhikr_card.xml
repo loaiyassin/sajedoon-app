@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/sajedoon_display"
         android:lineSpacingMultiplier="1.45"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/sajedoonTextPrimary"
         android:textSize="20sp" />
 
     <TextView
@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:lineSpacingMultiplier="1.25"
-        android:textColor="@color/text_secondary"
+        android:textColor="?attr/sajedoonTextSecondary"
         android:textSize="13sp" />
 
     <LinearLayout
@@ -42,7 +42,7 @@
             android:background="@drawable/glass_card_active_bg"
             android:paddingHorizontal="14dp"
             android:paddingVertical="5dp"
-            android:textColor="@color/gold_soft"
+            android:textColor="?attr/sajedoonAccentSoft"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -55,7 +55,7 @@
             android:id="@+id/tvDhikrNote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_muted"
+            android:textColor="?attr/sajedoonTextMuted"
             android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

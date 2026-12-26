@@ -2,7 +2,7 @@ package com.sajedoon.app.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.sajedoon.app.R
+import com.sajedoon.app.ui.ThemeHelper
 
 class PrefsManager(context: Context) {
     private val prefs: SharedPreferences =
@@ -12,9 +12,9 @@ class PrefsManager(context: Context) {
         get() = prefs.getString("language", "ar") ?: "ar"
         set(value) = prefs.edit().putString("language", value).apply()
 
-    var backgroundIndex: Int
-        get() = prefs.getInt("bg_index", 0).coerceIn(0, BACKGROUNDS.lastIndex)
-        set(value) = prefs.edit().putInt("bg_index", value.coerceIn(0, BACKGROUNDS.lastIndex)).apply()
+    var themeIndex: Int
+        get() = prefs.getInt("theme_index", 0).coerceIn(0, ThemeHelper.themes.lastIndex)
+        set(value) = prefs.edit().putInt("theme_index", value.coerceIn(0, ThemeHelper.themes.lastIndex)).apply()
 
     var cityId: String
         get() = prefs.getString("city_id", "khartoum") ?: "khartoum"
@@ -76,8 +76,8 @@ class PrefsManager(context: Context) {
         set(value) = prefs.edit().putInt("pre_reminder_min", value).apply()
 
     var hasAttemptedAutoGps: Boolean
-        get() = prefs.getBoolean("attempted_auto_gps", false)
-        set(value) = prefs.edit().putBoolean("attempted_auto_gps", value).apply()
+        get() = prefs.getBoolean("attempted_auto_gps_v2", false)
+        set(value) = prefs.edit().putBoolean("attempted_auto_gps_v2", value).apply()
 
     var dhikrFontSizeSp: Int
         get() = prefs.getInt("dhikr_font_sp", 20).coerceIn(15, 28)
@@ -107,8 +107,6 @@ class PrefsManager(context: Context) {
         get() = prefs.getInt("tasbih_phrase_idx", 0)
         set(value) = prefs.edit().putInt("tasbih_phrase_idx", value).apply()
 
-    fun currentBackgroundDrawable(): Int = BACKGROUNDS[backgroundIndex]
-
     fun displayCityName(isArabic: Boolean): String =
         if (isArabic) customCityNameAr else customCityNameEn
 
@@ -126,13 +124,5 @@ class PrefsManager(context: Context) {
         const val ADHAN_FULL = 1
         const val ADHAN_TONE = 2
         const val ADHAN_OFF = 3
-
-        val BACKGROUNDS = listOf(
-            R.drawable.bg_mosque_1,
-            R.drawable.bg_mosque_2,
-            R.drawable.bg_mosque_3,
-            R.drawable.bg_mosque_4,
-            R.drawable.bg_mosque_5
-        )
     }
 }

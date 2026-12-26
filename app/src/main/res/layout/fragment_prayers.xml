@@ -3,10 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/sajedoonSurface"
     android:clipToPadding="false"
     android:fillViewport="true"
     android:paddingHorizontal="16dp"
-    android:paddingTop="40dp"
+    android:paddingTop="14dp"
     android:paddingBottom="24dp">
 
     <LinearLayout
@@ -14,54 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header Bar: App Name + City + Quick Language Switch -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="12dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvAppTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/sajedoon_display"
-                    android:text="@string/app_name"
-                    android:textColor="@color/gold_soft"
-                    android:textSize="30sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvCityName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnQuickLang"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="14dp"
-                android:text="EN"
-                android:textColor="@color/gold_soft"
-                android:textSize="13sp"
-                app:cornerRadius="20dp"
-                app:strokeColor="@color/gold_accent" />
-        </LinearLayout>
-
-        <!-- Hero Card: Next Prayer + Countdown + Hijri Date -->
+        <!-- Hero Card: City + Hijri Date + Next Prayer + Countdown -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,11 +25,21 @@
             android:padding="20dp">
 
             <TextView
+                android:id="@+id/tvCityName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="?attr/sajedoonTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/tvHijriDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/gold_soft"
-                android:textSize="16sp"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/sajedoonAccentSoft"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -83,7 +47,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -91,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="@string/next_prayer"
-                android:textColor="@color/text_muted"
+                android:textColor="?attr/sajedoonTextMuted"
                 android:textSize="13sp" />
 
             <TextView
@@ -100,7 +64,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:fontFamily="@font/sajedoon_display"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/sajedoonTextPrimary"
                 android:textSize="30sp"
                 android:textStyle="bold" />
 
@@ -111,7 +75,7 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="monospace"
                 android:text="--:--:--"
-                android:textColor="@color/gold_accent"
+                android:textColor="?attr/sajedoonAccent"
                 android:textSize="30sp"
                 android:textStyle="bold" />
 
@@ -131,9 +95,9 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:text="@string/change_city"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/sajedoonButtonText"
                     android:textSize="13sp"
-                    app:backgroundTint="@color/emerald_mid"
+                    app:backgroundTint="?attr/sajedoonButtonFill"
                     app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -143,10 +107,10 @@
                     android:layout_height="44dp"
                     android:layout_weight="1"
                     android:text="@string/detect_gps"
-                    android:textColor="@color/gold_soft"
+                    android:textColor="?attr/sajedoonAccentSoft"
                     android:textSize="13sp"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/gold_accent" />
+                    app:strokeColor="?attr/sajedoonAccent" />
             </LinearLayout>
         </LinearLayout>
 
@@ -176,7 +140,7 @@
                 android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/parents_dua_ar"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -187,7 +151,7 @@
                 android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/muslims_deceased_dua_ar"
-                android:textColor="@color/gold_accent"
+                android:textColor="?attr/sajedoonAccent"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -197,7 +161,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="12sp" />
         </LinearLayout>
 

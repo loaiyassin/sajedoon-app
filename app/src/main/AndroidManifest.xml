@@ -40,11 +40,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.BackgroundPreviewActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Sajedoon.Fullscreen" />
-
         <service
             android:name=".notifications.AdhanPlayerService"
             android:exported="false"

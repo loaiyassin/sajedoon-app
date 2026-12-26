@@ -1,6 +1,6 @@
 package com.sajedoon.app.ui.quran
 
-import android.app.AlertDialog
+import androidx.appcompat.app.AlertDialog
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -27,6 +27,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
+import com.sajedoon.app.MainActivity
 import com.sajedoon.app.R
 import com.sajedoon.app.data.PrefsManager
 import com.sajedoon.app.data.QuranIndex
@@ -146,6 +147,16 @@ class QuranFragment : Fragment() {
         val vis = if (controlsVisible) View.VISIBLE else View.GONE
         binding.quranTopBar.visibility = vis
         binding.quranBottomBar.visibility = vis
+        (activity as? MainActivity)?.setTopBarVisible(controlsVisible)
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (hidden) {
+            (activity as? MainActivity)?.setTopBarVisible(true)
+        } else {
+            (activity as? MainActivity)?.setTopBarVisible(controlsVisible)
+        }
     }
 
     private fun prepareAndOpenPdf() {

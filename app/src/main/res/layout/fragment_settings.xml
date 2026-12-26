@@ -3,10 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/solid_surface"
+    android:background="?attr/sajedoonSurface"
     android:clipToPadding="false"
     android:paddingHorizontal="16dp"
-    android:paddingTop="40dp"
+    android:paddingTop="14dp"
     android:paddingBottom="28dp">
 
     <LinearLayout
@@ -14,20 +14,10 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/sajedoon_display"
-            android:text="@string/settings_title"
-            android:textColor="@color/gold_soft"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <!-- Language Card (Solid) -->
+        <!-- Language Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
             android:background="@drawable/solid_card_bg"
             android:orientation="vertical"
             android:padding="16dp">
@@ -36,7 +26,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/section_language"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -54,9 +44,9 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:text="@string/lang_arabic"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/sajedoonTextPrimary"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/gold_accent" />
+                    app:strokeColor="?attr/sajedoonAccent" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLangEnglish"
@@ -65,13 +55,13 @@
                     android:layout_height="44dp"
                     android:layout_weight="1"
                     android:text="@string/lang_english"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/sajedoonTextPrimary"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/gold_accent" />
+                    app:strokeColor="?attr/sajedoonAccent" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Clean Backgrounds Picker Card (Solid) -->
+        <!-- Solid Theme Color Picker Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -83,8 +73,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/section_backgrounds"
-                android:textColor="@color/gold_soft"
+                android:text="@string/section_themes"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -92,31 +82,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/backgrounds_subtitle"
-                android:textColor="@color/text_secondary"
+                android:text="@string/themes_subtitle"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="12sp" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvBackgrounds"
+                android:id="@+id/rvThemes"
                 android:layout_width="match_parent"
-                android:layout_height="136dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:clipToPadding="false" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnPreviewCleanBg"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/preview_clean_bg"
-                android:textColor="@color/gold_soft"
-                android:textSize="13sp"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/gold_accent" />
         </LinearLayout>
 
-        <!-- Prayer & Adhan Sound Settings Card (Solid) -->
+        <!-- Prayer & Adhan Sound Settings Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -129,7 +107,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/section_prayer_settings"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -139,7 +117,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/prayer_alerts_label"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/sajedoonTextPrimary"
                 android:textSize="15sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -148,8 +126,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="@color/text_primary"
-                app:backgroundTint="@color/emerald_mid"
+                android:textColor="?attr/sajedoonButtonText"
+                app:backgroundTint="?attr/sajedoonButtonFill"
                 app:cornerRadius="12dp" />
 
             <LinearLayout
@@ -166,10 +144,10 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:text="@string/adhan_test_btn"
-                    android:textColor="@color/gold_soft"
+                    android:textColor="?attr/sajedoonAccentSoft"
                     android:textSize="13sp"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/gold_accent" />
+                    app:strokeColor="?attr/sajedoonAccent" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStopAdhan"
@@ -178,10 +156,10 @@
                     android:layout_height="42dp"
                     android:layout_weight="1"
                     android:text="@string/adhan_stop_btn"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/sajedoonTextSecondary"
                     android:textSize="13sp"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/gold_border" />
+                    app:strokeColor="?attr/sajedoonCardBorder" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -190,8 +168,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="@color/text_primary"
-                app:backgroundTint="@color/emerald_mid"
+                android:textColor="?attr/sajedoonButtonText"
+                app:backgroundTint="?attr/sajedoonButtonFill"
                 app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -200,8 +178,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="@color/text_primary"
-                app:backgroundTint="@color/emerald_mid"
+                android:textColor="?attr/sajedoonButtonText"
+                app:backgroundTint="?attr/sajedoonButtonFill"
                 app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -210,12 +188,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="@color/text_primary"
-                app:backgroundTint="@color/emerald_mid"
+                android:textColor="?attr/sajedoonButtonText"
+                app:backgroundTint="?attr/sajedoonButtonFill"
                 app:cornerRadius="12dp" />
         </LinearLayout>
 
-        <!-- About & Developer & Duas Card (Solid) -->
+        <!-- About & Developer & Duas Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -230,7 +208,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/sajedoon_display"
                 android:text="@string/about_title"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -248,13 +226,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="14dp"
-                android:background="@color/gold_border" />
+                android:background="?attr/sajedoonCardBorder" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/developer_label"
-                android:textColor="@color/text_muted"
+                android:textColor="?attr/sajedoonTextMuted"
                 android:textSize="13sp" />
 
             <TextView
@@ -264,7 +242,7 @@
                 android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/developer_name"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/sajedoonTextPrimary"
                 android:textSize="21sp"
                 android:textStyle="bold" />
 
@@ -275,7 +253,7 @@
                 android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/parents_dua_ar"
-                android:textColor="@color/gold_accent"
+                android:textColor="?attr/sajedoonAccent"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -285,7 +263,7 @@
                 android:layout_marginTop="2dp"
                 android:gravity="center"
                 android:text="@string/parents_dua_en"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="12sp" />
 
             <TextView
@@ -295,7 +273,7 @@
                 android:fontFamily="@font/sajedoon_display"
                 android:gravity="center"
                 android:text="@string/muslims_deceased_dua_ar"
-                android:textColor="@color/gold_soft"
+                android:textColor="?attr/sajedoonAccentSoft"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -305,7 +283,7 @@
                 android:layout_marginTop="2dp"
                 android:gravity="center"
                 android:text="@string/muslims_deceased_dua_en"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/sajedoonTextSecondary"
                 android:textSize="12sp" />
 
             <TextView
@@ -313,7 +291,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="@string/app_version"
-                android:textColor="@color/text_muted"
+                android:textColor="?attr/sajedoonTextMuted"
                 android:textSize="12sp" />
         </LinearLayout>
 

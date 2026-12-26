@@ -38,6 +38,7 @@ import com.sajedoon.app.data.PrayerTimeCalculator
 import com.sajedoon.app.data.PrefsManager
 import com.sajedoon.app.databinding.FragmentPrayersBinding
 import com.sajedoon.app.notifications.PrayerAlarmScheduler
+import com.sajedoon.app.ui.ThemeHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -58,7 +59,6 @@ class PrayersFragment : Fragment() {
     private var activeRowIndex: Int = -1
     private val rowViews = mutableListOf<View>()
     private var pendingSilentGps = false
-    private var didSilentRefreshThisSession = false
 
     private val tickRunnable = object : Runnable {
         override fun run() {
@@ -71,6 +71,7 @@ class PrayersFragment : Fragment() {
     private val locationPermLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { result ->
+        prefs.hasAttemptedAutoGps = true
         val granted = result[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
             result[Manifest.permission.ACCESS_COARSE_LOCATION] == true
         if (granted) {
@@ -93,13 +94,6 @@ class PrayersFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         prefs = PrefsManager(requireContext())
 
-        val isArabic = isArabicUi()
-        binding.btnQuickLang.text = if (isArabic) "EN" else "عربي"
-        binding.btnQuickLang.setOnClickListener {
-            val nextLang = if (prefs.language == "ar") "en" else "ar"
-            (activity as? MainActivity)?.switchLanguage(nextLang)
-        }
-
         binding.tvFooterDev.text =
             "${getString(R.string.developer_label)}: ${getString(R.string.developer_name)}"
 
@@ -107,15 +101,6 @@ class PrayersFragment : Fragment() {
         binding.btnDetectGps.setOnClickListener { requestGpsLocation(silent = false) }
 
         refreshPrayerTimes()
-
-        // Automatically detect user location on first launch, or silently refresh if GPS mode is active
-        if (!prefs.hasAttemptedAutoGps) {
-            prefs.hasAttemptedAutoGps = true
-            requestGpsLocation(silent = false)
-        } else if (prefs.cityId == "gps" && !didSilentRefreshThisSession && hasLocationPermission()) {
-            didSilentRefreshThisSession = true
-            fetchGpsLocation(silent = true)
-        }
     }
 
     override fun onResume() {
@@ -146,6 +131,15 @@ class PrayersFragment : Fragment() {
         _binding = null
     }
 
+    fun triggerGpsRefresh(silent: Boolean) {
+        if (!isAdded) return
+        if (hasLocationPermission()) {
+            fetchGpsLocation(silent)
+        } else {
+            requestGpsLocation(silent)
+        }
+    }
+
     private fun startTicker() {
         handler.removeCallbacks(tickRunnable)
         handler.post(tickRunnable)
@@ -169,6 +163,7 @@ class PrayersFragment : Fragment() {
 
     fun refreshPrayerTimes() {
         if (_binding == null || !isAdded) return
+        val ctx = requireContext()
         val isArabic = isArabicUi()
         val tz = TimeZone.getTimeZone(prefs.timezoneId)
         val todayCal = Calendar.getInstance(tz)
@@ -226,10 +221,14 @@ class PrayersFragment : Fragment() {
         nextPrayerName = targetName
         binding.tvNextPrayerName.text = nextPrayerName
 
+        val colorAccentSoft = ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonAccentSoft)
+        val colorAccent = ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonAccent)
+        val colorTextPrimary = ThemeHelper.resolveAttrColor(ctx, R.attr.sajedoonTextPrimary)
+
         val container = binding.prayerListContainer
         container.removeAllViews()
         rowViews.clear()
-        val inflater = LayoutInflater.from(requireContext())
+        val inflater = LayoutInflater.from(ctx)
 
         items.forEachIndexed { index, (name, hours) ->
             val row = inflater.inflate(R.layout.item_prayer_row, container, false)
@@ -239,12 +238,12 @@ class PrayersFragment : Fragment() {
             tvTime.text = PrayerTimeCalculator.formatTime(hours, isArabic)
             if (index == activeRowIndex) {
                 row.setBackgroundResource(R.drawable.glass_card_active_bg)
-                tvName.setTextColor(ContextCompat.getColor(requireContext(), R.color.gold_soft))
-                tvTime.setTextColor(ContextCompat.getColor(requireContext(), R.color.gold_accent))
+                tvName.setTextColor(colorAccentSoft)
+                tvTime.setTextColor(colorAccent)
             } else {
                 row.background = null
-                tvName.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
-                tvTime.setTextColor(ContextCompat.getColor(requireContext(), R.color.gold_soft))
+                tvName.setTextColor(colorTextPrimary)
+                tvTime.setTextColor(colorAccentSoft)
             }
             container.addView(row)
             rowViews.add(row)
@@ -329,6 +328,7 @@ class PrayersFragment : Fragment() {
             val city = filtered.getOrNull(position) ?: return@setOnItemClickListener
             prefs.selectCity(city)
             refreshPrayerTimes()
+            (activity as? MainActivity)?.onLocationUpdated()
             PrayerAlarmScheduler.scheduleTodayAndTomorrow(ctx)
             dialog.dismiss()
         }
@@ -378,9 +378,11 @@ class PrayersFragment : Fragment() {
             }
         }
 
+        // Apply cached fix immediately if fresh (< 30 min); if stale, apply as placeholder & request a live fix
+        val isFresh = best != null && (System.currentTimeMillis() - best.time) < 30 * 60 * 1000L
         if (best != null) {
-            applyGpsLocation(best, silent)
-            return
+            applyGpsLocation(best, silent = silent || !isFresh)
+            if (isFresh) return
         }
 
         val activeProvider = when {
@@ -390,7 +392,7 @@ class PrayersFragment : Fragment() {
         }
 
         if (activeProvider == null) {
-            if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+            if (!silent && best == null) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             return
         }
 
@@ -404,12 +406,12 @@ class PrayersFragment : Fragment() {
                     if (!isAdded) return@getCurrentLocation
                     if (loc != null) {
                         applyGpsLocation(loc, silent)
-                    } else if (!silent) {
+                    } else if (!silent && best == null) {
                         Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
                     }
                 }
             } catch (_: Exception) {
-                if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+                if (!silent && best == null) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             }
         } else {
             try {
@@ -420,7 +422,7 @@ class PrayersFragment : Fragment() {
                     }
                 }, Looper.getMainLooper())
             } catch (_: Exception) {
-                if (!silent) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
+                if (!silent && best == null) Toast.makeText(ctx, R.string.gps_failed, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -451,6 +453,7 @@ class PrayersFragment : Fragment() {
             }
 
             refreshPrayerTimes()
+            (activity as? MainActivity)?.onLocationUpdated()
             PrayerAlarmScheduler.scheduleTodayAndTomorrow(ctx)
             if (!silent) {
                 Toast.makeText(ctx, R.string.gps_updated, Toast.LENGTH_SHORT).show()
