@@ -87,10 +87,14 @@ class MainActivity : AppCompatActivity() {
 
         switchToTab(activeTabId)
 
-        // Sequential permission flow: ask Location (GPS) first on fresh install so prayer times
-        // and timezone match the user's real location, then ask Notifications right after.
+        // Sequential permission flow: run after first layout pass so PrayersFragment's view
+        // and viewLifecycleOwner are guaranteed to be created before any GPS refresh runs.
         if (savedInstanceState == null) {
-            runStartupPermissionsAndLocation()
+            binding.drawerLayout.post {
+                if (!isFinishing && !isDestroyed) {
+                    runStartupPermissionsAndLocation()
+                }
+            }
         }
         PrayerAlarmScheduler.scheduleTodayAndTomorrow(this)
     }
@@ -166,6 +170,7 @@ class MainActivity : AppCompatActivity() {
 
     fun refreshDrawerHeader() {
         if (!::binding.isInitialized) return
+        if (binding.navigationView.headerCount == 0) return
         val header = binding.navigationView.getHeaderView(0) ?: return
         val isArabic = prefs.language == "ar"
         val tz = TimeZone.getTimeZone(prefs.timezoneId)

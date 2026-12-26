@@ -51,7 +51,7 @@ class PrayersFragment : Fragment() {
 
     private var _binding: FragmentPrayersBinding? = null
     private val binding get() = _binding!!
-    private lateinit var prefs: PrefsManager
+    private val prefs: PrefsManager by lazy { PrefsManager(requireContext()) }
 
     private val handler = Handler(Looper.getMainLooper())
     private var nextPrayerMillis: Long = 0L
@@ -59,6 +59,8 @@ class PrayersFragment : Fragment() {
     private var activeRowIndex: Int = -1
     private val rowViews = mutableListOf<View>()
     private var pendingSilentGps = false
+    private var pendingDeferredGps = false
+    private var pendingDeferredSilent = true
 
     private val tickRunnable = object : Runnable {
         override fun run() {
@@ -92,7 +94,6 @@ class PrayersFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        prefs = PrefsManager(requireContext())
 
         binding.tvFooterDev.text =
             "${getString(R.string.developer_label)}: ${getString(R.string.developer_name)}"
@@ -101,6 +102,11 @@ class PrayersFragment : Fragment() {
         binding.btnDetectGps.setOnClickListener { requestGpsLocation(silent = false) }
 
         refreshPrayerTimes()
+
+        if (pendingDeferredGps) {
+            pendingDeferredGps = false
+            triggerGpsRefresh(silent = pendingDeferredSilent)
+        }
     }
 
     override fun onResume() {
@@ -132,7 +138,11 @@ class PrayersFragment : Fragment() {
     }
 
     fun triggerGpsRefresh(silent: Boolean) {
-        if (!isAdded) return
+        if (!isAdded || _binding == null || view == null) {
+            pendingDeferredGps = true
+            pendingDeferredSilent = silent
+            return
+        }
         if (hasLocationPermission()) {
             fetchGpsLocation(silent)
         } else {
@@ -429,6 +439,7 @@ class PrayersFragment : Fragment() {
 
     private fun applyGpsLocation(location: Location, silent: Boolean) {
         val ctx = context ?: return
+        if (!isAdded || _binding == null || view == null) return
         val lat = location.latitude
         val lon = location.longitude
         val tzId = TimeZone.getDefault().id
